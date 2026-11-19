@@ -1,7 +1,9 @@
 # API de administrador: registrar un pago de un cliente
 
-`POST /api/admin/clients/{id}/mark-paid` (súper-admin, llave de servicio
-`ADMIN_SERVICE_KEY`). Registra el pago de la mensualidad de una organización
+`POST /api/admin/clients/{id}/mark-paid` (súper-admin: la sesión del CRM, o —para
+automatizar— la llave opcional `ADMIN_SERVICE_KEY`). Desde que el panel vive dentro del
+CRM, el cobro con Stripe llama a esta misma función en el mismo proceso; la ruta queda
+para quien quiera registrar pagos desde otro sistema. Registra el pago de la mensualidad de una organización
 cliente: mueve `last_payment_at`, opcionalmente el siguiente vencimiento, y emite
 un folio (`client_payment.folio`) si el cliente tiene monto de plan.
 

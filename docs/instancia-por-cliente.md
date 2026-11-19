@@ -34,7 +34,7 @@ Cada negocio, además, pone su propio nombre, color, logo e icono desde **Ajuste
 | `PLATFORM_SIGNUP` | 404 en el alta autoservicio |
 | `PLATFORM_BILLING` | Nadie queda bloqueado por plan; sin pagos en línea ni estado de cuenta |
 | `PLATFORM_SUPPORT` | Sin chat de soporte ni ítem en el menú |
-| `PLATFORM_ADMIN_API` | Sin API ni pantallas de administración de clientes |
+| `PLATFORM_ADMIN_API` | Sin API ni pantallas de administración de clientes: `/admin/*`, `/api/admin/*`, el webhook de Stripe del operador (`/api/stripe/webhook`) y `/api/license/<clave>` responden 404 |
 
 ## Flota
 

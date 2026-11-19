@@ -130,6 +130,29 @@ Cuando el cliente paga, el webhook de Stripe (`checkout.session.completed`)
 mueve el lead a la etapa "ganada" solo — sin que nadie arrastre la tarjeta a
 mano, y con el ingreso ya reflejado en Reportes.
 
+### 🛠️ Administración de clientes integrada (para quien opera varios negocios)
+
+Si vendes o administras el CRM para varios negocios, el panel del operador ya
+viene **dentro** del CRM, en `/admin` — no hay una segunda app, ni otra base de
+datos, ni otro login. Solo lo ve el súper-admin de la instancia, con su misma
+sesión y su 2FA (Ajustes → Seguridad):
+
+- **Clientes**: alta, plan y cobro, suspender/reactivar, cuentas de equipo,
+  topes de agentes y ubicaciones, canales, giro, quién paga la IA y la voz y con
+  qué multiplicador, registrar pagos y estado de cuenta en PDF.
+- **Planes** del catálogo (con los agentes de IA que incluye cada uno).
+- **Solicitudes** de alta autoservicio (aprobar con enlace de un solo uso o
+  rechazar) y los días de prueba.
+- **Contabilidad** y **API de IA** (deudas por mes, costo real, ganancia).
+- **Formato de pago**: conecta tu Stripe (llave y secreto del webhook cifrados
+  en la base); los clientes pagan su plan desde «Mi plan» y el webhook
+  `/api/stripe/webhook` aplica el plan, el pago y la reactivación sin duplicar.
+- **Chat de clientes** (soporte) y **App de Meta**.
+
+Una instancia dedicada a un solo negocio no lo necesita: `PLATFORM_MODE=off` lo
+apaga (`/admin/*` responde 404). Guía completa:
+[`docs/administracion-de-clientes.md`](docs/administracion-de-clientes.md).
+
 ### 📣 Mensajería masiva (opcional, apagada por defecto)
 
 Manda UNA plantilla aprobada por Meta a varios contactos a la vez —
