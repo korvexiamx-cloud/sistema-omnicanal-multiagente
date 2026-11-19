@@ -570,6 +570,14 @@ modifique con un asistente de IA: specs y decisiones de diseño en
 [MIT](LICENSE) — úsalo, véndelo instalado, modifícalo. Si te sirve, una ⭐ al
 repo ayuda a que más gente lo encuentre.
 
+<!-- Descomenta esta sección cuando tengas tu cuenta de donaciones y pon tu enlace real
+(el mismo que en .github/FUNDING.yml):
+
+## Apoya el proyecto
+
+Si este CRM te ahorra trabajo, puedes apoyar su mantenimiento: [Invítame un café en Ko-fi](https://ko-fi.com/TU-USUARIO).
+-->
+
 ## Créditos
 
 Mantenido por Mario Mendoza. Parte del código viene del proyecto MIT de Kevin Belier; su aviso de
