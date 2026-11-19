@@ -19,6 +19,7 @@ import { getAccess } from "@/server/roles/service";
 import { getMemberPhoto } from "@/server/team/photos";
 import { getBusinessType } from "@/server/business-type";
 import { getPlatform } from "@/lib/platform-mode";
+import { isUserFlaggedSuperAdmin } from "@/server/auth/on-signup";
 
 export default async function AppLayout({
   children,
@@ -96,6 +97,7 @@ export default async function AppLayout({
       // Comentarios de Facebook e Instagram: solo si el negocio tiene alguno de los dos.
       comments={channels.has("messenger") || channels.has("instagram")}
       support={getPlatform().support}
+      adminPanel={getPlatform().adminApi && (isSuperAdmin || (await isUserFlaggedSuperAdmin(session.userId)))}
       channels={[...channels]}
       businessType={businessType}
       // Súper-admin de INSTANCIA (crea organizaciones-cliente), no un rol de

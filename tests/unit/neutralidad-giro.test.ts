@@ -36,9 +36,9 @@ const GIRO_REGISTRY_USERS = new Set([
   "src/server/business-type.ts",
   "src/app/api/settings/business-type/route.ts",
   // el administrador fija el giro de cada cliente (selector + ruta); itera el registro, nunca `if (giro === …)`
-  "src/app/api/admin/clients/[id]/business-type/route.ts",
-  "src/app/api/admin/business-types/route.ts",
   "src/app/api/admin/clients/route.ts",
+  // el panel de administración integrado: UN módulo (ops.ts) lista los giros y los fija; rutas y pantallas lo usan
+  "src/server/admin/ops.ts",
   "src/components/nav-config.ts",
   // el layout solo lee el giro (NULL = nada) para pintar el menú; no decide nada por giro
   "src/app/(app)/layout.tsx",
@@ -111,7 +111,7 @@ describe("neutralidad del núcleo de giro", () => {
       .filter((f) => /seedPrimaryAgentFromGiro\(/.test(f.text) && f.rel !== "src/server/business-type.ts")
       .map((f) => f.rel)
       .sort();
-    expect(seeders).toEqual(["src/app/api/admin/clients/[id]/business-type/route.ts", "src/app/api/admin/clients/route.ts"]);
+    expect(seeders).toEqual(["src/app/api/admin/clients/route.ts", "src/server/admin/ops.ts"]);
   });
 
   it("el núcleo no importa módulos: solo el runtime conoce el registro src/modules", () => {

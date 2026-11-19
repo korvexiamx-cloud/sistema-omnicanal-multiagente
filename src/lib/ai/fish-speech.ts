@@ -1,4 +1,5 @@
 import { toSpokenText } from "@/lib/ai/speech-text";
+import { FISH_MODELS } from "@/lib/fish-models";
 import { recordAiUsage } from "@/server/ai/usage";
 import type { SynthesizeResult } from "@/lib/ai/speech";
 
@@ -13,7 +14,7 @@ import type { SynthesizeResult } from "@/lib/ai/speech";
 const FISH_BASE_URL = "https://api.fish.audio";
 
 /** Modelos de voz de Fish Audio; el primero es el que usa Fish si no se manda ninguno. */
-export const FISH_TTS_MODELS = ["s2.1-pro", "s2-pro", "s1"] as const;
+export const FISH_TTS_MODELS = FISH_MODELS;
 export const DEFAULT_FISH_MODEL: (typeof FISH_TTS_MODELS)[number] = "s2.1-pro";
 
 export async function synthesizeWithFish(input: {

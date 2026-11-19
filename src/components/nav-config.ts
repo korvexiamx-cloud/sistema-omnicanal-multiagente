@@ -9,6 +9,7 @@ import {
   LifeBuoy,
   Plug,
   Receipt,
+  Shield,
   Sparkles,
   UserRound,
   Users,
@@ -37,6 +38,8 @@ export type NavContext = {
   comments: boolean;
   /** Chat de Soporte con el operador (`PLATFORM_SUPPORT`); apagado en instancias dedicadas. */
   support: boolean;
+  /** Panel de administración integrado (`/admin/*`): súper-admin y `PLATFORM_ADMIN_API` encendido. */
+  adminPanel: boolean;
   /** Canales encendidos para este negocio (instagram, messenger, telegram…). */
   channels: ReadonlySet<string>;
 };
@@ -134,6 +137,8 @@ export const NAV_SECTIONS: NavSection[] = [
     label: "Cuenta",
     items: [
       { page: "profile", href: "/profile", label: "Mi perfil", icon: UserRound },
+      // Administración de clientes del operador (planes, cobros, soporte, solicitudes): solo súper-admin.
+      { href: "/admin/clients", label: "Administración", icon: Shield, when: (c) => c.adminPanel, lockable: false },
       { page: "account", href: "/account", label: "Mi plan", icon: Activity, when: (c) => !c.superAdmin, lockable: false },
       // Chat con el equipo del operador (lo contesta el administrador); lo ve toda la gente del negocio.
       { href: "/soporte", label: "Soporte", icon: LifeBuoy, badge: "soporte", when: (c) => !c.superAdmin && c.support, lockable: false },

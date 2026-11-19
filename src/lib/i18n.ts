@@ -23,6 +23,7 @@ export function nextLocale(l: Locale): Locale {
 /** Traducciones al inglés, por texto en español. Agregar una línea = traducir esa frase en toda la app. */
 export const EN: Readonly<Record<string, string>> = {
   // Menú lateral
+  Administración: "Administration",
   Dashboard: "Dashboard",
   Mensajes: "Messages",
   Conversaciones: "Conversations",

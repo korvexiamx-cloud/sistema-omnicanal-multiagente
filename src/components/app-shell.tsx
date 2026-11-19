@@ -49,6 +49,7 @@ export function AppShell({
   lab = true,
   comments = false,
   support = true,
+  adminPanel = false,
   channels = [],
   businessType = null,
   superAdmin = false,
@@ -83,6 +84,8 @@ export function AppShell({
   /** ¿Se muestra Comentarios? Solo con Facebook o Instagram asignados. */
   comments?: boolean;
   support?: boolean;
+  /** Panel de administración integrado (`/admin/*`): solo para el súper-admin y con la capa de plataforma encendida. */
+  adminPanel?: boolean;
   /** Canales encendidos para este negocio (ítems de «Canales»). */
   channels?: string[];
   /** Giro del negocio: de él salen las Utilidades del menú. */
@@ -152,6 +155,7 @@ export function AppShell({
         lab={lab}
         comments={comments}
         support={support}
+        adminPanel={adminPanel}
         channels={channels}
         businessType={businessType}
         superAdmin={superAdmin}

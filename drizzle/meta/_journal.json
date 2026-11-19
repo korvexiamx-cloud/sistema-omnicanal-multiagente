@@ -1296,6 +1296,13 @@
       "when": 1793200000000,
       "tag": "0183_reserva_publica",
       "breakpoints": true
+    },
+    {
+      "idx": 184,
+      "version": "7",
+      "when": 1793300000000,
+      "tag": "0184_admin_integrado",
+      "breakpoints": true
     }
   ]
 }
