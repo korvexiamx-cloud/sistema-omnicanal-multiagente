@@ -27,7 +27,7 @@ import { ensureMemberProfiles } from "@/server/agenda/resources";
 type ServiceStatus = "active" | "suspended";
 type BillingCycle = "semanal" | "mensual" | "anual" | "dias" | "vitalicio";
 
-type ClientOrganization = {
+export type ClientOrganization = {
   id: string;
   name: string;
   createdAt: string;
@@ -305,7 +305,7 @@ export async function reactivateClientOrganization(
   invalidateServiceStatus(organizationId);
 }
 
-type UpdateBillingInput = {
+export type UpdateBillingInput = {
   planAmountCents: number | null;
   planCurrency: string | null;
   billingCycle: BillingCycle | null;
@@ -709,7 +709,7 @@ async function canAddOrganizationMember(
   return { allowed: true };
 }
 
-type BillingPlan = {
+export type BillingPlan = {
   id: string;
   name: string;
   description: string | null;
@@ -720,6 +720,8 @@ type BillingPlan = {
   durationDays: number | null;
   maxUsers: number | null;
   maxLocations: number | null;
+  /** Agentes de IA que incluye el plan (mínimo 1). */
+  maxAgents: number;
   /** Cuántos clientes tienen este plan ligado ahora mismo. */
   clientCount: number;
 };
@@ -753,11 +755,12 @@ export async function listBillingPlans(adminOrganizationId: string): Promise<Bil
     durationDays: r.durationDays,
     maxUsers: r.maxUsers,
     maxLocations: r.maxLocations,
+    maxAgents: r.maxAgents,
     clientCount: usedByPlan.get(r.id) ?? 0,
   }));
 }
 
-type BillingPlanInput = {
+export type BillingPlanInput = {
   name: string;
   description: string | null;
   priceCents: number;
@@ -766,6 +769,8 @@ type BillingPlanInput = {
   durationDays: number | null;
   maxUsers: number | null;
   maxLocations: number | null;
+  /** Agentes de IA del plan; ausente = 1 al crear y «no se toca» al editar. */
+  maxAgents?: number;
 };
 
 export async function createBillingPlan(
@@ -965,7 +970,7 @@ export async function updateClientOwnerEmail(
   return { ok: true };
 }
 
-type ClientMember = {
+export type ClientMember = {
   userId: string;
   name: string;
   email: string;

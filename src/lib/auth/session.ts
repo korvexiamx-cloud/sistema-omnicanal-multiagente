@@ -164,7 +164,7 @@ export async function resolveSessionResult(
 export type SuperAdminContext = { userId: string; email: string };
 
 /**
- * Llave de servicio del panel externo (admin.example.com): un
+ * Llave de servicio OPCIONAL para automatizar `/api/admin/*` desde otro programa (el panel `/admin` usa la sesión): un
  * `Authorization: Bearer <ADMIN_SERVICE_KEY>` válido actúa como el primer
  * correo de `SUPERADMIN_EMAILS` (así la bitácora y el logo del estado de
  * cuenta siguen apuntando a un usuario real). Sin la variable, está apagada.

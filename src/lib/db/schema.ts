@@ -2926,6 +2926,8 @@ export const billingPlan = pgTable(
     maxUsers: integer("max_users"),
     /** Tope de sucursales del plan; NULL = sin límite. */
     maxLocations: integer("max_locations"),
+    /** Agentes de IA que incluye el plan (el principal cuenta; nunca menos de 1). */
+    maxAgents: integer("max_agents").notNull().default(1),
     createdAt: timestamp("created_at").notNull().defaultNow(),
   },
   (t) => [index("billing_plan_org_idx").on(t.organizationId)]
@@ -3661,4 +3663,101 @@ export const publicBookingLink = pgTable(
     uniqueIndex("public_booking_link_org_uq").on(t.organizationId),
     uniqueIndex("public_booking_link_key_uq").on(t.linkKey),
   ]
+);
+
+
+/* ============================================================
+ * Panel de administración integrado (súper-admin de INSTANCIA)
+ *
+ * Estas tablas son de PLATAFORMA, no de un negocio (igual que `platform_setting`
+ * y `signup_request`): llevan `organization_id` solo como referencia al cliente
+ * al que se cobró, SIN llave foránea, para que la contabilidad sobreviva si el
+ * cliente se elimina. Solo las lee y escribe el súper-admin o el webhook de Stripe.
+ * ============================================================ */
+
+/** Cobros confirmados por Stripe (Contabilidad). `hidden` = «eliminado» de la vista, pero la fila se conserva para que Stripe no lo registre otra vez. */
+export const stripePayment = pgTable(
+  "stripe_payment",
+  {
+    ref: text("ref").primaryKey(),
+    organizationId: text("organization_id").notNull(),
+    orgName: text("org_name").notNull(),
+    planId: text("plan_id"),
+    planName: text("plan_name"),
+    amountCents: integer("amount_cents").notNull(),
+    currency: text("currency").notNull(),
+    hidden: boolean("hidden").notNull().default(false),
+    paidAt: timestamp("paid_at").notNull().defaultNow(),
+  },
+  (t) => [index("stripe_payment_paid_idx").on(t.paidAt), index("stripe_payment_org_idx").on(t.organizationId)]
+);
+
+/** Eventos de Stripe ya atendidos (idempotencia del webhook). */
+export const stripeEvent = pgTable("stripe_event", {
+  id: text("id").primaryKey(),
+  at: timestamp("at").notNull().defaultNow(),
+});
+
+/** Avance de un cobro en curso: cada paso terminado se guarda para no repetirlo si Stripe reintenta. */
+export const paymentStep = pgTable(
+  "payment_step",
+  {
+    ref: text("ref").notNull(),
+    step: text("step").notNull(),
+    result: text("result").notNull(),
+    at: timestamp("at").notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.ref, t.step] })]
+);
+
+/** Meses de consumo de IA y voz que un cliente ya pagó (marca manual del súper-admin). */
+export const aiPaid = pgTable(
+  "ai_paid",
+  {
+    organizationId: text("organization_id").notNull(),
+    month: text("month").notNull(),
+    paidAt: timestamp("paid_at").notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.organizationId, t.month] })]
+);
+
+/** Licencias de instancias entregadas (`lic_…`). La clave solo se guarda como hash SHA-256; se ve completa una vez, al crearla. */
+export const resellerLicense = pgTable(
+  "reseller_license",
+  {
+    id: text("id").primaryKey(),
+    name: text("name").notNull(),
+    ownerName: text("owner_name").notNull(),
+    email: text("email").notNull(),
+    domain: text("domain").notNull().default(""),
+    plan: text("plan").notNull().default(""),
+    paused: boolean("paused").notNull().default(false),
+    licenseHash: text("license_hash").notNull(),
+    licenseHint: text("license_hint").notNull().default(""),
+    /** Vencimiento (YYYY-MM-DD). */
+    dueDate: text("due_date").notNull(),
+    graceDays: integer("grace_days").notNull().default(5),
+    brandColor: text("brand_color").notNull().default("#0d5bff"),
+    notes: text("notes").notNull().default(""),
+    lastSeenAt: timestamp("last_seen_at"),
+    lastVersion: text("last_version"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("reseller_license_hash_uq").on(t.licenseHash)]
+);
+
+/** Pagos de una licencia; registrar uno extiende 30 días el vencimiento. */
+export const resellerLicensePayment = pgTable(
+  "reseller_license_payment",
+  {
+    id: text("id").primaryKey(),
+    licenseId: text("license_id")
+      .notNull()
+      .references(() => resellerLicense.id, { onDelete: "cascade" }),
+    amountCents: integer("amount_cents").notNull(),
+    method: text("method").notNull(),
+    note: text("note").notNull().default(""),
+    paidAt: timestamp("paid_at").notNull().defaultNow(),
+  },
+  (t) => [index("reseller_license_payment_idx").on(t.licenseId, t.paidAt)]
 );

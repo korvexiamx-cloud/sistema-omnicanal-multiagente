@@ -13,6 +13,7 @@ const planSchema = z.object({
   durationDays: z.number().int().min(1).max(3650).nullable(),
   maxUsers: z.number().int().min(1).nullable(),
   maxLocations: z.number().int().min(1).nullable(),
+  maxAgents: z.number().int().min(1).max(50).optional(),
 });
 
 /** Los planes viven en la organización del súper-admin que los administra. */
