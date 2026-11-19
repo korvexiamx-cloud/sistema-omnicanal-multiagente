@@ -1,6 +1,6 @@
 # Flota de instancias (una instancia por cliente)
 
-Fase 6 de `docs/plan-instancia-por-cliente.md`. Qué hay en el repo y qué sigue pendiente.
+Parte de [`instancia-por-cliente.md`](instancia-por-cliente.md). Qué hay en el repo y qué sigue pendiente.
 
 ## Piezas
 
@@ -28,4 +28,4 @@ Sin `--apply` es un ensayo: escribe `fleet/out/<slug>.env` (secretos propios de 
 - Probar `--apply` contra Coolify con un cliente de pruebas y corregir lo que difiera de la API real.
 - Respaldos diarios por instancia: hoy los respaldos a R2 se configuran a mano en Coolify (base y volumen de medios); falta automatizarlos en el alta y **probar una restauración**.
 - Correr `fleet-status.mjs` de forma periódica con alertas (cron o el monitoreo de Coolify).
-- Ideas del origen (`pnpm doctor`, plantillas `fly.toml`/`railway.toml`/`render.yaml`): no se hicieron.
+- Ideas abiertas: `pnpm doctor`, plantillas `fly.toml`/`railway.toml`/`render.yaml`.

@@ -549,9 +549,6 @@ repo ayuda a que más gente lo encuentre.
 
 ## Créditos
 
-Creado por [Kevin Belier](https://www.youtube.com/@KevinBelier). ¿Quieres
-aprender a convertirte en Meta Tech Provider y monetizar con tu agencia de IA?
-Únete a la [VIBE Community](https://www.skool.com/vibe-community-vip). Los patrones
-de producción (webhook firmado, ingesta idempotente, cifrado de tokens) vienen
-de un proyecto de referencia privado en producción, portados y simplificados
-para este repo.
+Mantenido por Mario Mendoza. Parte del código viene del proyecto MIT de Kevin Belier; su aviso de
+copyright se conserva en [LICENSE](LICENSE). Los patrones de producción (webhook firmado, ingesta idempotente,
+cifrado de tokens) vienen de un proyecto de referencia privado en producción, portados y simplificados para este repo.
