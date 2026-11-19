@@ -64,6 +64,7 @@ export function AppNav({
   lab = true,
   comments = false,
   support = true,
+  adminPanel = false,
   superAdmin = false,
   billingAlert = null,
   billingTrial = false,
@@ -105,6 +106,7 @@ export function AppNav({
   comments?: boolean;
   /** ¿Se muestra Soporte? Apagado con PLATFORM_SUPPORT=off (instancia dedicada). */
   support?: boolean;
+  adminPanel?: boolean;
   /**
    * Multi-tenant: ¿este usuario administra organizaciones-cliente? Es un
    * atributo de INSTANCIA (lista de correos), no de esta organización — por
@@ -354,6 +356,7 @@ export function AppNav({
     lab,
     comments,
     support,
+    adminPanel,
     channels: new Set(channels),
   };
   const visible = (i: NavItem) => (!i.page || pages.has(i.page) || !!i.anyPage?.some((p) => pages.has(p))) && (!i.when || i.when(ctx));
