@@ -1,0 +1,1 @@
+ALTER TABLE "catalog_item" ADD COLUMN "offer_price_cents" integer;

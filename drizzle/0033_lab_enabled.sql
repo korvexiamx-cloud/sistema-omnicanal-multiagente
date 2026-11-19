@@ -1,0 +1,1 @@
+ALTER TABLE "organization" ADD COLUMN "lab_enabled" boolean DEFAULT true NOT NULL;

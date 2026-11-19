@@ -1,0 +1,1 @@
+ALTER TABLE "organization" ADD COLUMN "plan_catalog_item_id" text;

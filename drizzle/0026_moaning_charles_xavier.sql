@@ -1,0 +1,1 @@
+ALTER TABLE "organization" ADD COLUMN "enabled_channels" jsonb;

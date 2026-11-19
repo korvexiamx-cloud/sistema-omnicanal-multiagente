@@ -1,0 +1,1 @@
+ALTER TABLE "comment" ADD COLUMN "ai_reply_error" text;

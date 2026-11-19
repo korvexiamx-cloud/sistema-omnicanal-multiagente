@@ -1,0 +1,32 @@
+/** Perfil de CPU durante la navegación a una ruta: dónde se va el tiempo del hilo principal. */
+import { chromium } from "playwright";
+const BASE = process.env.APP_BASE_URL ?? "http://localhost:3000";
+const path = process.argv[2] ?? "/pipeline";
+const cpu = Number(process.argv[3] ?? 4);
+const br = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome" });
+const ctx = await br.newContext({ viewport: { width: 1440, height: 900 }, locale: "es-MX" });
+await ctx.request.post(`${BASE}/api/auth/sign-in/email`, { data: { email: process.env.E2E_EMAIL, password: process.env.E2E_PASSWORD }, headers: { origin: BASE, "content-type": "application/json" } });
+const page = await ctx.newPage();
+await page.goto(BASE + "/dashboard", { waitUntil: "load" });
+await page.getByRole("navigation", { name: "Menú principal" }).waitFor();
+await page.waitForTimeout(3000);
+const cdp = await ctx.newCDPSession(page);
+await cdp.send("Emulation.setCPUThrottlingRate", { rate: cpu });
+await cdp.send("Profiler.enable");
+await cdp.send("Profiler.start");
+const link = page.getByRole("navigation", { name: "Menú principal" }).locator(`a[href="${path}"]`).first();
+const panel = link.locator("xpath=ancestor::div[starts-with(@id,'nav-sec-')]");
+if (await panel.count()) { const id = await panel.getAttribute("id"); if ((await panel.getAttribute("inert")) !== null) { await page.locator(`button[aria-controls="${id}"]`).click(); await page.waitForTimeout(500); } }
+const t0 = Date.now();
+await link.click();
+await page.waitForFunction(() => document.querySelector("main h2, main h1") !== null, null, { timeout: 30000 });
+await page.waitForTimeout(1500);
+const { profile } = await cdp.send("Profiler.stop");
+const self = new Map(); const dt = profile.timeDeltas; const byId = new Map(profile.nodes.map((n) => [n.id, n]));
+profile.samples.forEach((id, i) => { const n = byId.get(id); const k = `${n.callFrame.functionName || "(anon)"} ${n.callFrame.url.split("/").slice(-2).join("/")}:${n.callFrame.lineNumber}`; self.set(k, (self.get(k) ?? 0) + (dt[i] ?? 0)); });
+const idle = (self.get("(idle) :-1") ?? 0) / 1000;
+const total = [...self.values()].reduce((a, b) => a + b, 0) / 1000;
+console.log(`${path} CPU x${cpu}: ventana ${(total).toFixed(0)} ms, activa ${(total - idle).toFixed(0)} ms`);
+[...self.entries()].filter(([k]) => !k.startsWith("(idle)")).sort((a, b) => b[1] - a[1]).slice(0, 10).forEach(([k, v]) => console.log(String(Math.round(v / 1000)).padStart(6), "ms", k));
+console.log("tarjetas/nodos:", await page.evaluate(() => ({ nodos: document.getElementsByTagName("*").length, draggables: document.querySelectorAll("[aria-roledescription=draggable]").length })));
+await br.close();

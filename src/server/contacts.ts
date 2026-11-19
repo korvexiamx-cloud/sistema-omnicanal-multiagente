@@ -1,0 +1,92 @@
+import { contactPhotoUrl } from "@/lib/contact-photo";
+import { eq } from "drizzle-orm";
+import { toBlockInfo } from "@/server/contacts/block";
+import { getDb, schema } from "@/lib/db";
+import { scoped } from "@/lib/db/tenant";
+import { effectiveSource } from "@/server/contact-source";
+import { FB_PREFIX, IG_PREFIX, MAIL_PREFIX, TG_PREFIX } from "@/server/inbox/identity";
+import type { FichaDto, PriorityValue } from "@/lib/types";
+
+const EXTERNAL_PREFIX = {
+  telegram: TG_PREFIX,
+  instagram: IG_PREFIX,
+  messenger: FB_PREFIX,
+  // Por correo el «ID» es la dirección: es lo que se muestra en lugar de un teléfono que no existe.
+  email: MAIL_PREFIX,
+} as const;
+
+function externalIdOf(channel: string, waIdentity: string): string | null {
+  const prefix = EXTERNAL_PREFIX[channel as keyof typeof EXTERNAL_PREFIX];
+  return prefix && waIdentity.startsWith(prefix)
+    ? waIdentity.slice(prefix.length)
+    : null;
+}
+
+export function serializeContact(
+  c: typeof schema.contact.$inferSelect,
+  stageName: string | null = null,
+  priority: PriorityValue | null = null
+) {
+  return {
+    id: c.id,
+    name: c.name,
+    phone: c.phone,
+    photoUrl: contactPhotoUrl(c),
+    channel: c.channel,
+    // ID del canal (chat_id de Telegram, IGSID, PSID): la única forma de
+    // ubicar a quien no dio teléfono; vive en la llave con prefijo.
+    externalId: externalIdOf(c.channel, c.waIdentity),
+    notes: c.notes,
+    stageName,
+    archivedAt: c.archivedAt?.toISOString() ?? null,
+    blocked: toBlockInfo(c),
+    source: effectiveSource(c.source),
+    priority,
+    // Viaja siempre, aunque esté vacía: la pantalla necesita distinguir "aún
+    // no la han llenado" de "este contacto no la trae".
+    ficha: (c.ficha as FichaDto | null) ?? {},
+  };
+}
+
+export async function getContactById(
+  organizationId: string,
+  contactId: string
+) {
+  const db = getDb();
+  const rows = await db
+    .select()
+    .from(schema.contact)
+    .where(
+      scoped(
+        schema.contact.organizationId,
+        organizationId,
+        eq(schema.contact.id, contactId)
+      )
+    )
+    .limit(1);
+  return rows[0] ?? null;
+}
+
+/** Etapa actual del lead del contacto (si existe). */
+export async function getContactStage(
+  organizationId: string,
+  contactId: string
+) {
+  const db = getDb();
+  const rows = await db
+    .select({ stage: schema.pipelineStage, lead: schema.lead })
+    .from(schema.lead)
+    .innerJoin(
+      schema.pipelineStage,
+      eq(schema.lead.stageId, schema.pipelineStage.id)
+    )
+    .where(
+      scoped(
+        schema.lead.organizationId,
+        organizationId,
+        eq(schema.lead.contactId, contactId)
+      )
+    )
+    .limit(1);
+  return rows[0] ?? null;
+}

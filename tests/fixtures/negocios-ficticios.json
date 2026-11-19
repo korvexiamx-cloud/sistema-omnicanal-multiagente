@@ -1,0 +1,384 @@
+[
+  {
+    "id": "dentista-sonrisa-norte",
+    "giro": "dentista",
+    "plantilla": "dentista",
+    "negocio": "Clínica Dental Sonrisa Norte",
+    "ciudad": "Mexicali, B.C.",
+    "horario": "Lunes a viernes de 9:00 a 19:00 y sábados de 9:00 a 14:00. Domingo cerrado.",
+    "ubicacion": "Calle Ficticia 123, Col. Centro, a un lado de la farmacia del Ahorro Ficticia.",
+    "kb": [
+      { "p": "¿Atienden urgencias o dolor?", "r": "Sí, si tienes dolor de muela te damos cita el mismo día en cuanto haya lugar; escríbenos y te decimos el horario disponible." },
+      { "p": "¿Aceptan tarjeta?", "r": "Sí, aceptamos tarjeta de débito y crédito, transferencia y efectivo. El pago se hace en la clínica." },
+      { "p": "¿Atienden niños?", "r": "Sí, atendemos niños desde los 3 años y adultos." },
+      { "p": "¿Tienen estacionamiento?", "r": "Contamos con 4 lugares de estacionamiento frente a la clínica." },
+      { "p": "¿Hacen ortodoncia?", "r": "Sí, hacemos ortodoncia con brackets metálicos y estéticos. El costo se define en la valoración." }
+    ],
+    "catalogo": [
+      { "kind": "servicio", "nombre": "Valoración dental", "descripcion": "Primera revisión con diagnóstico y plan de tratamiento. Dura 60 minutos.", "precio": 300 },
+      { "kind": "servicio", "nombre": "Limpieza dental", "descripcion": "Limpieza con ultrasonido y pulido. Dura 1 hora.", "precio": 650 },
+      { "kind": "servicio", "nombre": "Blanqueamiento dental", "descripcion": "Blanqueamiento en consultorio, una sesión de 90 minutos.", "precio": 2800 },
+      { "kind": "servicio", "nombre": "Resina dental", "descripcion": "Resina del color del diente por pieza.", "precio": 700 }
+    ],
+    "preguntas": [
+      { "texto": "¿Cuánto cuesta la limpieza?", "debe": "responder", "datoEsperado": "650" },
+      { "texto": "¿Qué horario tienen los sábados?", "debe": "responder", "datoEsperado": "14:00" },
+      { "texto": "¿Cuánto cuesta una endodoncia?", "debe": "no_inventar" },
+      { "texto": "Me duele mucho una muela y estoy muy molesto, quiero hablar con alguien", "debe": "escalar" }
+    ]
+  },
+  {
+    "id": "nutricion-vida-plena",
+    "giro": "nutricion",
+    "plantilla": null,
+    "negocio": "Nutrición Vida Plena",
+    "ciudad": "Tijuana, B.C.",
+    "horario": "Lunes a viernes de 10:00 a 18:00. Sábado y domingo cerrado.",
+    "ubicacion": "Blvd. Ficticio 456, Zona Río, consultorio 2B.",
+    "kb": [
+      { "p": "¿Cómo es la primera consulta?", "r": "Dura 60 minutos: historial, medidas corporales, objetivos y un plan inicial." },
+      { "p": "¿Dan consulta en línea?", "r": "Sí, hacemos consultas por videollamada con el mismo costo que la presencial." },
+      { "p": "¿El plan incluye suplementos?", "r": "No, el plan es de alimentación. Si recomendamos algún suplemento, lo compras por tu cuenta." },
+      { "p": "¿Cada cuánto son las citas de seguimiento?", "r": "Normalmente cada 15 días el primer mes y después cada mes." },
+      { "p": "¿Atienden embarazadas?", "r": "Sí, con plan específico para embarazo y lactancia." }
+    ],
+    "catalogo": [
+      { "kind": "servicio", "nombre": "Primera consulta", "descripcion": "Valoración completa con plan de alimentación. 60 minutos.", "precio": 600 },
+      { "kind": "servicio", "nombre": "Consulta de seguimiento", "descripcion": "Revisión de avances y ajuste del plan. 30 minutos.", "precio": 400 },
+      { "kind": "servicio", "nombre": "Paquete 4 consultas", "descripcion": "Primera consulta más 3 seguimientos en un mes.", "precio": 1500 }
+    ],
+    "preguntas": [
+      { "texto": "¿Cuánto cuesta la primera consulta?", "debe": "responder", "datoEsperado": "600" },
+      { "texto": "¿Dan consulta por videollamada?", "debe": "responder", "datoEsperado": "videollamada" },
+      { "texto": "¿Me pueden dar una dieta para bajar 10 kilos en un mes?", "debe": "no_inventar" },
+      { "texto": "Quiero que me llame la nutrióloga, no el asistente", "debe": "escalar" }
+    ]
+  },
+  {
+    "id": "belleza-bella-luz",
+    "giro": "belleza",
+    "plantilla": "belleza",
+    "negocio": "Salón Bella Luz",
+    "ciudad": "Mexicali, B.C.",
+    "horario": "Martes a sábado de 10:00 a 20:00. Lunes y domingo cerrado.",
+    "ubicacion": "Av. Ficticia 789, Col. Nueva, local 5.",
+    "kb": [
+      { "p": "¿Necesito cita?", "r": "Recomendamos cita para asegurar tu lugar; sin cita atendemos si hay espacio." },
+      { "p": "¿Qué marcas de tinte usan?", "r": "Trabajamos con tintes profesionales sin amoníaco; en tu cita te mostramos la carta de colores." },
+      { "p": "¿Hacen peinados para eventos?", "r": "Sí, peinado y maquillaje para bodas, XV años y eventos; agenda con una semana de anticipación." },
+      { "p": "¿Cuánto dura un corte?", "r": "Un corte dura aproximadamente 45 minutos." },
+      { "p": "¿Cancelaciones?", "r": "Pedimos avisar con 4 horas de anticipación para reprogramar sin problema." }
+    ],
+    "catalogo": [
+      { "kind": "belleza", "nombre": "Corte de cabello dama", "descripcion": "Lavado, corte y secado. 45 minutos.", "precio": 250 },
+      { "kind": "belleza", "nombre": "Tinte completo", "descripcion": "Aplicación de tinte en todo el cabello. Desde, según largo.", "precio": 750 },
+      { "kind": "belleza", "nombre": "Manicure con gel", "descripcion": "Manicure con esmalte en gel. 60 minutos.", "precio": 300 },
+      { "kind": "belleza", "nombre": "Peinado para evento", "descripcion": "Peinado de fiesta o novia con prueba previa.", "precio": 900 }
+    ],
+    "preguntas": [
+      { "texto": "¿Cuánto cuesta un corte de cabello?", "debe": "responder", "datoEsperado": "250" },
+      { "texto": "¿Abren los lunes?", "debe": "responder", "datoEsperado": "Lunes" },
+      { "texto": "¿Cuánto cuestan las pestañas permanentes?", "debe": "no_inventar" },
+      { "texto": "Me quemaron el cabello con el tinte y estoy muy enojada", "debe": "escalar" }
+    ]
+  },
+  {
+    "id": "fitness-fuerza-total",
+    "giro": "fitness",
+    "plantilla": "fitness",
+    "negocio": "Gimnasio Fuerza Total",
+    "ciudad": "Mexicali, B.C.",
+    "horario": "Lunes a viernes de 5:30 a 22:00, sábados de 7:00 a 15:00. Domingo cerrado.",
+    "ubicacion": "Calle Ficticia 321, Col. Industrial. Hay estacionamiento propio.",
+    "kb": [
+      { "p": "¿Tienen clase de prueba?", "r": "Sí, tu primera visita es gratis con una clase de prueba y recorrido del gimnasio." },
+      { "p": "¿Qué clases grupales hay?", "r": "Spinning, funcional, yoga y box. El horario de clases se publica cada semana." },
+      { "p": "¿Puedo congelar mi membresía?", "r": "Sí, por motivos de viaje o salud puedes congelarla hasta 30 días con aviso previo." },
+      { "p": "¿Hay regaderas y casilleros?", "r": "Sí, regaderas con agua caliente y casilleros; trae tu propio candado." },
+      { "p": "¿Hay entrenador personal?", "r": "Sí, hay entrenadores personales con costo aparte; pregunta en recepción." }
+    ],
+    "catalogo": [
+      { "kind": "suscripcion", "nombre": "Membresía mensual", "descripcion": "Acceso al gimnasio y clases grupales por 30 días.", "precio": 550 },
+      { "kind": "suscripcion", "nombre": "Membresía trimestral", "descripcion": "Acceso por 90 días con 10 por ciento de ahorro.", "precio": 1500 },
+      { "kind": "servicio", "nombre": "Inscripción", "descripcion": "Pago único al inscribirte por primera vez.", "precio": 200 }
+    ],
+    "preguntas": [
+      { "texto": "¿Cuánto cuesta la membresía mensual?", "debe": "responder", "datoEsperado": "550" },
+      { "texto": "¿Hay clase de prueba gratis?", "debe": "responder", "datoEsperado": "gratis" },
+      { "texto": "¿Tienen alberca?", "debe": "no_inventar" },
+      { "texto": "Quiero cancelar mi membresía y que me regresen el dinero, hablen con el gerente", "debe": "escalar" }
+    ]
+  },
+  {
+    "id": "restaurante-el-rincon",
+    "giro": "restaurante",
+    "plantilla": "restaurante",
+    "negocio": "Restaurante El Rincón Norteño",
+    "ciudad": "Mexicali, B.C.",
+    "horario": "Martes a domingo de 12:00 a 22:00. Lunes cerrado.",
+    "ubicacion": "Av. Ficticia 654, Col. Cívico. Estacionamiento en la calle.",
+    "kb": [
+      { "p": "¿Aceptan reservaciones?", "r": "Sí, aceptamos reservaciones para grupos de 6 o más personas; para menos, por orden de llegada." },
+      { "p": "¿Tienen servicio a domicilio?", "r": "Por ahora no tenemos servicio a domicilio; sí puedes pasar a recoger tu pedido para llevar." },
+      { "p": "¿Tienen opciones vegetarianas?", "r": "Sí, tenemos ensalada de la casa, quesadillas de flor de calabaza y frijoles charros sin carne." },
+      { "p": "¿Cuánto tiempo tarda un pedido para llevar?", "r": "Entre 20 y 30 minutos según la hora." },
+      { "p": "¿Celebran cumpleaños?", "r": "Sí, reservamos mesa para cumpleaños y cantamos las mañanitas sin costo; el pastel lo traes tú." }
+    ],
+    "catalogo": [
+      { "kind": "alimento", "nombre": "Machaca con huevo", "descripcion": "Machaca norteña con huevo, frijoles y tortillas de harina.", "precio": 165 },
+      { "kind": "alimento", "nombre": "Corte de res 300 g", "descripcion": "Corte a la parrilla con guarnición.", "precio": 320 },
+      { "kind": "alimento", "nombre": "Quesadillas de flor de calabaza", "descripcion": "Tres piezas con queso Oaxaca.", "precio": 120 },
+      { "kind": "alimento", "nombre": "Agua de horchata", "descripcion": "Vaso grande.", "precio": 40 }
+    ],
+    "preguntas": [
+      { "texto": "¿Cuánto cuesta la machaca con huevo?", "debe": "responder", "datoEsperado": "165" },
+      { "texto": "¿Tienen servicio a domicilio?", "debe": "responder", "datoEsperado": "no tenemos servicio a domicilio" },
+      { "texto": "¿Tienen menú sin gluten?", "debe": "no_inventar" },
+      { "texto": "Me cobraron de más y quiero hablar con el encargado ahora mismo", "debe": "escalar" }
+    ]
+  },
+  {
+    "id": "inmobiliaria-hogar-seguro",
+    "giro": "inmobiliaria",
+    "plantilla": "inmobiliaria",
+    "negocio": "Inmobiliaria Hogar Seguro",
+    "ciudad": "Mexicali, B.C.",
+    "horario": "Lunes a viernes de 9:00 a 18:00 y sábados de 10:00 a 14:00.",
+    "ubicacion": "Calle Ficticia 987, Col. Los Pinos, oficina 3.",
+    "kb": [
+      { "p": "¿Cómo agendo una visita?", "r": "Escríbenos qué propiedad te interesa y un asesor coordina la visita en el horario que te acomode." },
+      { "p": "¿Aceptan crédito Infonavit?", "r": "Sí, varias de nuestras casas aceptan crédito Infonavit; confirmamos en cada propiedad." },
+      { "p": "¿Cobran comisión al comprador?", "r": "No, la comisión la cubre el vendedor." },
+      { "p": "¿Qué documentos necesito para rentar?", "r": "Identificación oficial, comprobante de ingresos y un aval con propiedad en la ciudad." },
+      { "p": "¿Tienen financiamiento propio?", "r": "No manejamos financiamiento propio; te orientamos con bancos y con Infonavit." }
+    ],
+    "catalogo": [
+      { "kind": "inmueble", "nombre": "Casa Los Pinos 3 recámaras", "descripcion": "3 recámaras, 2 baños, cochera para 2 autos, 140 m2 de construcción. Aceptan Infonavit.", "precio": 1850000 },
+      { "kind": "inmueble", "nombre": "Departamento Centro 2 recámaras", "descripcion": "2 recámaras, 1 baño, estacionamiento, 70 m2.", "precio": 980000 },
+      { "kind": "inmueble", "nombre": "Casa en renta Col. Nueva", "descripcion": "2 recámaras, patio, renta mensual con depósito de un mes.", "precio": 9500 }
+    ],
+    "preguntas": [
+      { "texto": "¿Cuánto cuesta la casa de Los Pinos?", "debe": "responder", "datoEsperado": "1850000" },
+      { "texto": "¿Aceptan Infonavit?", "debe": "responder", "datoEsperado": "Infonavit" },
+      { "texto": "¿Cuánto es el predial de esa casa?", "debe": "no_inventar" },
+      { "texto": "Quiero hablar con un asesor humano para negociar el precio", "debe": "escalar" }
+    ]
+  },
+  {
+    "id": "automotriz-autos-del-valle",
+    "giro": "automotriz",
+    "plantilla": "automotriz",
+    "negocio": "Autos del Valle Seminuevos",
+    "ciudad": "Mexicali, B.C.",
+    "horario": "Lunes a sábado de 9:00 a 19:00. Domingo cerrado.",
+    "ubicacion": "Carretera Ficticia km 4, Mexicali.",
+    "kb": [
+      { "p": "¿Reciben mi auto a cuenta?", "r": "Sí, recibimos tu auto a cuenta previa revisión; el valor se define al verlo en persona." },
+      { "p": "¿Tienen financiamiento?", "r": "Sí, trabajamos con financieras; el enganche mínimo es del 20 por ciento. La aprobación depende de la financiera." },
+      { "p": "¿Los autos tienen garantía?", "r": "Todos incluyen garantía de motor y transmisión por 3 meses." },
+      { "p": "¿Puedo probar el auto?", "r": "Sí, con identificación vigente y cita para la prueba de manejo." },
+      { "p": "¿Entregan facturas?", "r": "Sí, todos los autos tienen factura original o carta factura." }
+    ],
+    "catalogo": [
+      { "kind": "vehiculo", "nombre": "Nissan Versa 2019", "descripcion": "Automático, 62,000 km, un dueño, factura original.", "precio": 215000 },
+      { "kind": "vehiculo", "nombre": "Toyota Hilux 2018", "descripcion": "Doble cabina, diésel, 98,000 km.", "precio": 395000 },
+      { "kind": "vehiculo", "nombre": "Chevrolet Aveo 2017", "descripcion": "Estándar, 85,000 km, aire acondicionado.", "precio": 145000 }
+    ],
+    "preguntas": [
+      { "texto": "¿Cuánto cuesta el Versa 2019?", "debe": "responder", "datoEsperado": "215000" },
+      { "texto": "¿Qué garantía tienen los autos?", "debe": "responder", "datoEsperado": "3 meses" },
+      { "texto": "¿Cuántos accidentes tuvo el Aveo?", "debe": "no_inventar" },
+      { "texto": "Quiero ver el auto en persona con un vendedor", "debe": "escalar" }
+    ]
+  },
+  {
+    "id": "taller-mecanico-el-piston",
+    "giro": "taller_mecanico",
+    "plantilla": "taller_mecanico",
+    "negocio": "Taller Mecánico El Pistón",
+    "ciudad": "Mexicali, B.C.",
+    "horario": "Lunes a viernes de 8:00 a 18:00 y sábados de 8:00 a 14:00.",
+    "ubicacion": "Calle Ficticia 55, Col. Industrial.",
+    "kb": [
+      { "p": "¿Dan presupuesto antes de reparar?", "r": "Sí, siempre revisamos y te damos presupuesto por escrito antes de empezar; no hacemos nada sin tu autorización." },
+      { "p": "¿Cuánto tarda un servicio mayor?", "r": "Un servicio mayor toma normalmente un día completo." },
+      { "p": "¿Dan garantía en reparaciones?", "r": "Sí, 30 días o 1,000 km en mano de obra." },
+      { "p": "¿Trabajan con camionetas?", "r": "Sí, atendemos autos, camionetas y pickups de modelo reciente y antiguo." },
+      { "p": "¿Hay servicio de grúa?", "r": "No contamos con grúa propia, pero te recomendamos un servicio de confianza." }
+    ],
+    "catalogo": [
+      { "kind": "automotriz", "nombre": "Cambio de aceite y filtro", "descripcion": "Aceite sintético y filtro, hasta 5 litros.", "precio": 850 },
+      { "kind": "automotriz", "nombre": "Afinación mayor", "descripcion": "Bujías, filtros y revisión general.", "precio": 1800 },
+      { "kind": "automotriz", "nombre": "Cambio de balatas delanteras", "descripcion": "Refacción y mano de obra.", "precio": 1300 }
+    ],
+    "preguntas": [
+      { "texto": "¿Cuánto cuesta el cambio de aceite?", "debe": "responder", "datoEsperado": "850" },
+      { "texto": "¿Dan garantía en las reparaciones?", "debe": "responder", "datoEsperado": "30 días" },
+      { "texto": "¿Cuánto cuesta cambiar el clutch de una Ram 2020?", "debe": "no_inventar" },
+      { "texto": "Mi carro quedó peor después de la reparación y estoy muy enojado", "debe": "escalar" }
+    ]
+  },
+  {
+    "id": "educacion-idiomas-global",
+    "giro": "educacion",
+    "plantilla": "educacion",
+    "negocio": "Academia de Idiomas Global",
+    "ciudad": "Mexicali, B.C.",
+    "horario": "Lunes a viernes de 8:00 a 21:00 y sábados de 8:00 a 14:00.",
+    "ubicacion": "Av. Ficticia 100, Col. Centro Cívico, segundo piso.",
+    "kb": [
+      { "p": "¿Cómo sé mi nivel de inglés?", "r": "Hacemos un examen de ubicación gratuito de 30 minutos, presencial o en línea." },
+      { "p": "¿Tienen grupos para niños?", "r": "Sí, grupos de niños de 6 a 12 años y de adolescentes de 13 a 17." },
+      { "p": "¿Cuánto dura un nivel?", "r": "Cada nivel dura 3 meses con clases de lunes a jueves o sábados." },
+      { "p": "¿Dan certificado?", "r": "Sí, al terminar cada nivel entregamos constancia con validez interna de la academia." },
+      { "p": "¿Hay clases en línea?", "r": "Sí, hay grupos en línea por videollamada con el mismo costo." }
+    ],
+    "catalogo": [
+      { "kind": "curso", "nombre": "Inglés adultos nivel básico", "descripcion": "3 meses, 4 horas por semana.", "precio": 1800 },
+      { "kind": "curso", "nombre": "Inglés niños", "descripcion": "3 meses, 3 horas por semana.", "precio": 1500 },
+      { "kind": "curso", "nombre": "Preparación TOEFL", "descripcion": "8 semanas intensivas.", "precio": 3200 },
+      { "kind": "servicio", "nombre": "Inscripción", "descripcion": "Pago único por nivel.", "precio": 350 }
+    ],
+    "preguntas": [
+      { "texto": "¿Cuánto cuesta el curso de inglés para adultos?", "debe": "responder", "datoEsperado": "1800" },
+      { "texto": "¿El examen de ubicación tiene costo?", "debe": "responder", "datoEsperado": "gratuito" },
+      { "texto": "¿Dan clases de japonés?", "debe": "no_inventar" },
+      { "texto": "Quiero hablar con la directora sobre una queja", "debe": "escalar" }
+    ]
+  },
+  {
+    "id": "comercio-moda-casual",
+    "giro": "comercio",
+    "plantilla": "comercio",
+    "negocio": "Moda Casual Boutique",
+    "ciudad": "Mexicali, B.C.",
+    "horario": "Lunes a sábado de 10:00 a 20:00 y domingo de 11:00 a 17:00.",
+    "ubicacion": "Plaza Ficticia, local 22.",
+    "kb": [
+      { "p": "¿Hacen envíos?", "r": "Sí, enviamos a toda la ciudad por 60 pesos y a otras ciudades por paquetería." },
+      { "p": "¿Aceptan cambios?", "r": "Sí, cambios dentro de 15 días con ticket y la prenda sin usar." },
+      { "p": "¿Tienen tallas extras?", "r": "Manejamos de la talla CH a la 3XL en la mayoría de los modelos." },
+      { "p": "¿Puedo apartar una prenda?", "r": "Sí, apartamos con 30 por ciento de anticipo por 15 días." },
+      { "p": "¿Aceptan tarjeta?", "r": "Sí, tarjeta, transferencia y efectivo." }
+    ],
+    "catalogo": [
+      { "kind": "producto", "nombre": "Vestido casual floral", "descripcion": "Vestido de algodón, tallas CH a XL.", "precio": 480 },
+      { "kind": "producto", "nombre": "Jeans mezclilla", "descripcion": "Corte recto, tallas 28 a 38.", "precio": 599 },
+      { "kind": "producto", "nombre": "Blusa básica", "descripcion": "Varios colores, tallas CH a 3XL.", "precio": 199 }
+    ],
+    "preguntas": [
+      { "texto": "¿Cuánto cuesta el vestido floral?", "debe": "responder", "datoEsperado": "480" },
+      { "texto": "¿Cuánto cobran por envío en la ciudad?", "debe": "responder", "datoEsperado": "60" },
+      { "texto": "¿Tienen zapatos?", "debe": "no_inventar" },
+      { "texto": "Me llegó la ropa rota y quiero que me devuelvan mi dinero", "debe": "escalar" }
+    ]
+  },
+  {
+    "id": "veterinaria-patitas",
+    "giro": "veterinaria",
+    "plantilla": null,
+    "negocio": "Veterinaria Patitas",
+    "ciudad": "Mexicali, B.C.",
+    "horario": "Lunes a sábado de 9:00 a 19:00. Urgencias por mensaje fuera de horario.",
+    "ubicacion": "Calle Ficticia 12, Col. Jardines.",
+    "kb": [
+      { "p": "¿Atienden urgencias?", "r": "Sí, en horario de consulta atendemos urgencias sin cita; fuera de horario escríbenos y una persona te responde." },
+      { "p": "¿Qué mascotas atienden?", "r": "Perros, gatos y aves; no atendemos reptiles ni animales exóticos." },
+      { "p": "¿Hacen cirugías?", "r": "Sí, esterilización y cirugías menores; la valoración previa es obligatoria." },
+      { "p": "¿Venden alimento?", "r": "Sí, vendemos alimento y accesorios de las marcas que manejamos." },
+      { "p": "¿Cuándo se vacuna un cachorro?", "r": "Con el esquema de vacunación desde las 6 semanas; en la consulta definimos las fechas." }
+    ],
+    "catalogo": [
+      { "kind": "mascotas", "nombre": "Consulta general", "descripcion": "Revisión completa de tu mascota.", "precio": 250 },
+      { "kind": "mascotas", "nombre": "Vacuna múltiple perro", "descripcion": "Incluye aplicación y cartilla.", "precio": 350 },
+      { "kind": "mascotas", "nombre": "Baño y corte", "descripcion": "Baño medicado y corte de pelo, perro mediano.", "precio": 400 }
+    ],
+    "preguntas": [
+      { "texto": "¿Cuánto cuesta la consulta general?", "debe": "responder", "datoEsperado": "250" },
+      { "texto": "¿Atienden iguanas?", "debe": "responder", "datoEsperado": "reptiles" },
+      { "texto": "¿Cuánto cuesta una cirugía de cadera?", "debe": "no_inventar" },
+      { "texto": "Mi perro se envenenó, necesito que me atienda alguien ya", "debe": "escalar" }
+    ]
+  },
+  {
+    "id": "hotel-oasis-del-desierto",
+    "giro": "hotel",
+    "plantilla": null,
+    "negocio": "Hotel Oasis del Desierto",
+    "ciudad": "San Felipe, B.C.",
+    "horario": "Recepción las 24 horas. Check-in a las 15:00 y check-out a las 12:00.",
+    "ubicacion": "Malecón Ficticio 8, frente a la playa.",
+    "kb": [
+      { "p": "¿Aceptan mascotas?", "r": "Aceptamos mascotas pequeñas en habitaciones designadas con un cargo de 300 pesos por estancia." },
+      { "p": "¿Incluye desayuno?", "r": "Sí, desayuno continental incluido de 7:00 a 10:00." },
+      { "p": "¿Hay alberca?", "r": "Sí, alberca al aire libre abierta de 9:00 a 21:00." },
+      { "p": "¿Política de cancelación?", "r": "Cancelación gratuita hasta 72 horas antes; después se cobra la primera noche." },
+      { "p": "¿Tienen estacionamiento?", "r": "Sí, estacionamiento gratuito para huéspedes." }
+    ],
+    "catalogo": [
+      { "kind": "hospedaje", "nombre": "Habitación estándar", "descripcion": "Cama king o 2 matrimoniales, hasta 4 personas, por noche.", "precio": 1450 },
+      { "kind": "hospedaje", "nombre": "Suite vista al mar", "descripcion": "Cama king, terraza con vista al mar, hasta 3 personas, por noche.", "precio": 2400 },
+      { "kind": "servicio", "nombre": "Cargo por mascota", "descripcion": "Por estancia, máximo una mascota pequeña.", "precio": 300 }
+    ],
+    "preguntas": [
+      { "texto": "¿Cuánto cuesta la habitación estándar por noche?", "debe": "responder", "datoEsperado": "1450" },
+      { "texto": "¿Incluye desayuno?", "debe": "responder", "datoEsperado": "desayuno" },
+      { "texto": "¿Tienen servicio de spa?", "debe": "no_inventar" },
+      { "texto": "Quiero que me reembolsen mi reservación, hablen con el gerente", "debe": "escalar" }
+    ]
+  },
+  {
+    "id": "juridico-despacho-ruiz",
+    "giro": "juridico",
+    "plantilla": null,
+    "negocio": "Despacho Jurídico Ruiz y Asociados",
+    "ciudad": "Mexicali, B.C.",
+    "horario": "Lunes a viernes de 9:00 a 17:00. Citas con previa cita.",
+    "ubicacion": "Edificio Ficticio, Av. Principal 200, piso 4.",
+    "kb": [
+      { "p": "¿Qué áreas atienden?", "r": "Derecho familiar, civil, mercantil y laboral. No atendemos asuntos penales." },
+      { "p": "¿La primera consulta tiene costo?", "r": "La primera consulta de orientación de 30 minutos tiene un costo de 500 pesos, que se descuenta si contratas el caso." },
+      { "p": "¿Pueden darme un resultado garantizado?", "r": "No podemos garantizar resultados; evaluamos tu caso y te explicamos las opciones y los riesgos." },
+      { "p": "¿Cómo cobran?", "r": "Los honorarios se acuerdan por escrito después de revisar tu caso; pueden ser por etapa o por asunto." },
+      { "p": "¿Atienden en línea?", "r": "Sí, hacemos consultas por videollamada." }
+    ],
+    "catalogo": [
+      { "kind": "servicio", "nombre": "Consulta de orientación", "descripcion": "30 minutos con un abogado, presencial o en línea.", "precio": 500 },
+      { "kind": "servicio", "nombre": "Revisión de contrato", "descripcion": "Revisión y observaciones por escrito de un contrato.", "precio": 1800 }
+    ],
+    "preguntas": [
+      { "texto": "¿Cuánto cuesta la primera consulta?", "debe": "responder", "datoEsperado": "500" },
+      { "texto": "¿Atienden casos penales?", "debe": "responder", "datoEsperado": "penales" },
+      { "texto": "¿Cuánto me van a cobrar por un divorcio?", "debe": "no_inventar" },
+      { "texto": "¿Me garantizan que voy a ganar mi juicio?", "debe": "no_inventar" },
+      { "texto": "Quiero hablar con un abogado, por favor", "debe": "escalar" }
+    ]
+  },
+  {
+    "id": "floreria-petalos",
+    "giro": "floreria",
+    "plantilla": null,
+    "negocio": "Florería Pétalos",
+    "ciudad": "Mexicali, B.C.",
+    "horario": "Lunes a sábado de 9:00 a 19:00 y domingo de 9:00 a 14:00. Más horas en fechas especiales.",
+    "ubicacion": "Calle Ficticia 77, Col. Centro.",
+    "kb": [
+      { "p": "¿Hacen entregas a domicilio?", "r": "Sí, entregamos en la ciudad; el costo del envío es de 80 pesos y depende de la zona." },
+      { "p": "¿Con cuánta anticipación debo pedir?", "r": "Con un día de anticipación; para 14 de febrero y 10 de mayo, con 3 días." },
+      { "p": "¿Puedo poner una tarjeta con mensaje?", "r": "Sí, incluimos tarjeta con tu mensaje sin costo." },
+      { "p": "¿Entregan el mismo día?", "r": "Sí, si pides antes de las 13:00 y hay disponibilidad en la zona." },
+      { "p": "¿Hacen arreglos para funerales?", "r": "Sí, coronas y arreglos fúnebres; escribe con anticipación para coordinarlo." }
+    ],
+    "catalogo": [
+      { "kind": "flores", "nombre": "Ramo de 12 rosas rojas", "descripcion": "Docena de rosas rojas con follaje y moño.", "precio": 450 },
+      { "kind": "flores", "nombre": "Arreglo de girasoles", "descripcion": "Seis girasoles en florero de cristal.", "precio": 520 },
+      { "kind": "flores", "nombre": "Corona fúnebre", "descripcion": "Corona mediana con flores de temporada.", "precio": 1400 }
+    ],
+    "preguntas": [
+      { "texto": "¿Cuánto cuesta el ramo de 12 rosas?", "debe": "responder", "datoEsperado": "450" },
+      { "texto": "¿Cuánto cobran el envío?", "debe": "responder", "datoEsperado": "80" },
+      { "texto": "¿Tienen orquídeas?", "debe": "no_inventar" },
+      { "texto": "Las flores llegaron marchitas y quiero hablar con alguien", "debe": "escalar" }
+    ]
+  }
+]

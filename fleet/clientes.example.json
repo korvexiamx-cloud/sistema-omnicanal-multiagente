@@ -1,0 +1,6 @@
+{
+  "_nota": "Copia este archivo a fleet/clientes.json (no se sube a git: lleva datos de clientes). Lo llena provision-cliente.mjs --apply y lo lee fleet-status.mjs.",
+  "clientes": [
+    { "slug": "clinica-sol", "nombre": "Clínica Sol", "dominio": "crm.clinicasol.example", "giro": "dentista", "servidor": "vps-1", "canario": true }
+  ]
+}

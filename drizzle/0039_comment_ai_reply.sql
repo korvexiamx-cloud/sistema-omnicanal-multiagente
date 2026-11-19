@@ -1,0 +1,1 @@
+ALTER TABLE "comment_settings" ADD COLUMN "ai_reply_enabled" boolean DEFAULT false NOT NULL;

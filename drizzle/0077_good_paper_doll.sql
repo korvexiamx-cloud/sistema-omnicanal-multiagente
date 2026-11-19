@@ -1,0 +1,1 @@
+ALTER TABLE "team_message" ADD COLUMN "mentioned_user_ids" jsonb DEFAULT '[]'::jsonb NOT NULL;

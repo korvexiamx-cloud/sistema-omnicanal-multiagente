@@ -1,0 +1,111 @@
+# ============================================================
+# el operador · Sistema omnicanal — Ruta B: app + Postgres + Caddy (HTTPS automático)
+#
+# OJO: los nombres de la base (`vocero`) y de los volúmenes (`vocero_*`) son HISTÓRICOS y se conservan a propósito:
+# renombrarlos en una instalación existente dejaría la app sin acceso a sus datos. No los cambies sin migrar antes.
+# Uso:  cp .env.example .env  →  rellenar  →  docker compose up -d --build
+# ============================================================
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      APP_BASE_URL: ${APP_BASE_URL}
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/vocero
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      META_WEBHOOK_VERIFY_TOKEN: ${META_WEBHOOK_VERIFY_TOKEN}
+      META_APP_SECRET: ${META_APP_SECRET:-}
+      META_GRAPH_API_VERSION: ${META_GRAPH_API_VERSION:-v25.0}
+      OPENROUTER_API_TOKEN: ${OPENROUTER_API_TOKEN:-}
+      OPENROUTER_BASE_URL: ${OPENROUTER_BASE_URL:-https://openrouter.ai/api}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-}
+      OPENROUTER_JUDGE_MODEL: ${OPENROUTER_JUDGE_MODEL:-}
+      ALLOW_SIGNUP: ${ALLOW_SIGNUP:-}
+      AGENT_COALESCE_MS: ${AGENT_COALESCE_MS:-6000}
+      # Operador de la instancia (todas opcionales; vacías = los valores de siempre). Ver .env.example.
+      OPERATOR_NAME: ${OPERATOR_NAME:-}
+      OPERATOR_SHORT_NAME: ${OPERATOR_SHORT_NAME:-}
+      OPERATOR_PLATFORM_NAME: ${OPERATOR_PLATFORM_NAME:-}
+      OPERATOR_SUPPORT_LABEL: ${OPERATOR_SUPPORT_LABEL:-}
+      OPERATOR_SITE_URL: ${OPERATOR_SITE_URL:-}
+      OPERATOR_PANEL_URL: ${OPERATOR_PANEL_URL:-}
+      OPERATOR_EMAIL: ${OPERATOR_EMAIL:-}
+      OPERATOR_PHONE: ${OPERATOR_PHONE:-}
+      # Giros que ofrece la instancia (vacío = los 10 principales). Ver .env.example.
+      VERTICALS_ENABLED: ${VERTICALS_ENABLED:-}
+      # Adjuntos en un volumen propio (sin esto se escribían dentro del contenedor y se perdían al recrearlo).
+      MEDIA_DIR: /data/media
+      # Opcionales: vacío = apagado. Antes no se pasaban y la instancia ignoraba el .env.
+      SUPERADMIN_EMAILS: ${SUPERADMIN_EMAILS:-}
+      AI_PROVIDER: ${AI_PROVIDER:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_JUDGE_MODEL: ${AI_JUDGE_MODEL:-}
+      AUDIO_API_KEY: ${AUDIO_API_KEY:-}
+      CHANNELS: ${CHANNELS:-}
+      AGENDA: ${AGENDA:-}
+      LAB: ${LAB:-}
+      CATALOGO: ${CATALOGO:-}
+      PAGOS: ${PAGOS:-}
+      BOT_API_KEY: ${BOT_API_KEY:-}
+      BOT_ORG_ID: ${BOT_ORG_ID:-}
+      AGENT_MAX_TURNS_PER_CONVERSATION_10MIN: ${AGENT_MAX_TURNS_PER_CONVERSATION_10MIN:-}
+      AGENT_MAX_TURNS_PER_ORG_DAY: ${AGENT_MAX_TURNS_PER_ORG_DAY:-}
+      GOOGLE_OAUTH_CLIENT_ID: ${GOOGLE_OAUTH_CLIENT_ID:-}
+      GOOGLE_OAUTH_CLIENT_SECRET: ${GOOGLE_OAUTH_CLIENT_SECRET:-}
+      FACEBOOK_APP_ID: ${FACEBOOK_APP_ID:-}
+      FACEBOOK_APP_SECRET: ${FACEBOOK_APP_SECRET:-}
+      INSTAGRAM_APP_ID: ${INSTAGRAM_APP_ID:-}
+      INSTAGRAM_APP_SECRET: ${INSTAGRAM_APP_SECRET:-}
+      WHATSAPP_APP_ID: ${WHATSAPP_APP_ID:-}
+      WHATSAPP_APP_SECRET: ${WHATSAPP_APP_SECRET:-}
+      WHATSAPP_CONFIG_ID: ${WHATSAPP_CONFIG_ID:-}
+    volumes:
+      - vocero_media:/data/media
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # el HEALTHCHECK vive en el Dockerfile (/api/health)
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: vocero
+    volumes:
+      - vocero_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d vocero"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - vocero_caddy_data:/data
+      - vocero_caddy_config:/config
+    depends_on:
+      - app
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:2019/config/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  vocero_pg:
+  vocero_media:
+  vocero_caddy_data:
+  vocero_caddy_config:

@@ -1,0 +1,1 @@
+ALTER TABLE "kb_nocodb_source" ADD COLUMN "search_only" boolean DEFAULT false NOT NULL;

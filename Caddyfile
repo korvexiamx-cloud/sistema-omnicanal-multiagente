@@ -1,0 +1,21 @@
+# HTTPS automático con el dominio de la variable DOMAIN.
+# Para pruebas locales usa DOMAIN=localhost (certificado interno).
+{$DOMAIN} {
+	reverse_proxy app:3000 {
+		# SSE: sin buffering ni timeouts cortos en el proxy
+		flush_interval -1
+		# La app limita tasa (login, /api/bot/*) por esta IP: la fija el proxy y
+		# pisa cualquier valor que mande el cliente.
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+	}
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(self), geolocation=(), payment=()"
+		-Server
+	}
+}

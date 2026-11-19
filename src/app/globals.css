@@ -1,0 +1,403 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Sistema de diseño de Open CRM.
+  Papel frío (#f6f8fc), tinta azul marino, acento azul eléctrico con remate
+  cian, tipografía Archivo para la interfaz, Instrument Serif itálica para los
+  acentos editoriales e IBM Plex Mono para etiquetas y horas.
+
+  El tema activo se selecciona con `data-theme` en <html> (ver src/lib/theme.ts):
+  el servidor lo escribe desde la cookie, así que no hay parpadeo.
+  Los tokens de acento (--accent*) se sobreescriben en runtime por el
+  white-label de la organización (Configuración → Marca), para AMBOS temas.
+*/
+@layer base {
+  :root {
+    color-scheme: light;
+
+    /* Neutros: papel frío de la landing */
+    --bg: #ffffff;
+    --bg-subtle: #f6f8fc;
+    --bg-panel: #eef2f9;
+    --bg-hover: #e9eef8;
+    --text: #0a1730;
+    --text-2: #3a4863;
+    --text-3: #667590;
+    --text-4: #aab4c8;
+    --border: #e8edf6;
+    --border-strong: #dde5f1;
+
+    /* Chat: el cliente entra en verde WhatsApp, el CRM contesta en el acento */
+    --chat-bg: #f6f8fc;
+    --bubble-in: #eaf7ef;
+    --bubble-in-border: #d7eede;
+    --bubble-out: var(--accent-tint);
+    --bubble-out-border: var(--accent-soft);
+    --bubble-out-text: var(--text);
+
+    /* Acento (default: azul el operador; el white-label lo sobreescribe) */
+    --accent: #0d5bff;
+    --accent-hover: #0a4de6;
+    --accent-soft: #d3e2ff;
+    --accent-tint: #ebf1ff;
+    --accent-text: #0038d8;
+    --accent-fg: #ffffff;
+    /* Velo translúcido ENCIMA del acento (contadores dentro de un chip). */
+    --accent-veil: rgba(255, 255, 255, 0.22);
+    --bg-active: var(--accent-tint);
+
+    /* Estado: color puro + tríada (tint = fondo, soft = borde, text = tinta) */
+    --success: #1fb35b;
+    --success-tint: #e9f7ee;
+    --success-soft: #c9ebd6;
+    --success-text: #157a41;
+
+    --warning: #f2a71b;
+    --warning-tint: #fef6e6;
+    --warning-soft: #f8e3b5;
+    --warning-text: #935f0b;
+
+    --danger: #d94a4a;
+    --danger-tint: #fdf0f0;
+    --danger-soft: #f5cccc;
+    --danger-text: #b73535;
+    --danger-fg: #ffffff;
+
+    --info: #0d5bff;
+    --info-tint: #ebf1ff;
+    --info-soft: #d3e2ff;
+    --info-text: #0038d8;
+
+    /* Reportes — paleta categórica para gráficas (nunca para estado: eso es
+       --success/--warning/--danger). Validada contra esta superficie con
+       dataviz/scripts/validate_palette.js (pares adyacentes: es una lista de
+       barras, no un scatter con todos los pares a la vista a la vez). */
+    --chart-1: #2a78d6;
+    --chart-2: #eb6834;
+    --chart-3: #1baf7a;
+    --chart-4: #4a3aa7;
+
+    /* Superficies auxiliares */
+    --overlay: rgba(4, 16, 46, 0.55);
+    --knob: #ffffff;
+
+    /* Radios y sombras (las de la landing, con tinte azul marino) */
+    --radius-sm: 9px;
+    --radius: 12px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 2px rgba(8, 27, 82, 0.06);
+    --shadow-md: 0 14px 40px -16px rgba(8, 27, 82, 0.16);
+    --shadow-pop: 0 30px 80px -20px rgba(8, 27, 82, 0.22),
+      0 8px 24px -12px rgba(8, 27, 82, 0.12);
+
+    /* Densidad de filas de conversación */
+    --row-py: 11px;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Neutros: el azul marino de las secciones oscuras de la landing */
+    --bg: #0b1327;
+    --bg-subtle: #070e20;
+    --bg-panel: #111b36;
+    --bg-hover: #172346;
+    --text: #e8eefc;
+    --text-2: #a9b8dc;
+    --text-3: #7688b0;
+    --text-4: #55648a;
+    --border: #1a2748;
+    --border-strong: #26376a;
+
+    /* Chat */
+    --chat-bg: #070e20;
+    --bubble-in: #0f2419;
+    --bubble-in-border: #1c3b2a;
+
+    /* Acento: respaldo con el azul el operador ya aclarado para fondo oscuro; el
+       white-label lo recalcula (ver resolveAccentSet en lib/branding). */
+    --accent: #256bff;
+    --accent-hover: #4883ff;
+    --accent-soft: #122c64;
+    --accent-tint: #0e1e41;
+    --accent-text: #6294ff;
+    --accent-fg: #ffffff;
+    --accent-veil: rgba(0, 0, 0, 0.22);
+
+    /* Estado sobre fondo oscuro */
+    --success: #4fd07f;
+    --success-tint: #0f2418;
+    --success-soft: #1c3d29;
+    --success-text: #7fe0a3;
+
+    --warning: #f5b74a;
+    --warning-tint: #2a1f0c;
+    --warning-soft: #4a3714;
+    --warning-text: #f7c86f;
+
+    --danger: #ef6b6b;
+    --danger-tint: #2a1216;
+    --danger-soft: #4a1f26;
+    --danger-text: #f59a9a;
+    --danger-fg: #1b0d10;
+
+    --info: #6a9dff;
+    --info-tint: #101c3a;
+    --info-soft: #1d3468;
+    --info-text: #9dbbff;
+
+    /* Reportes — mismos slots, escalonados para superficie oscura. */
+    --chart-1: #3987e5;
+    --chart-2: #d95926;
+    --chart-3: #199e70;
+    --chart-4: #9085e9;
+
+    --overlay: rgba(2, 8, 24, 0.74);
+    --knob: #dfe6fa;
+
+    /* Sombras: sobre oscuro necesitan más negro para leerse */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+    --shadow-md: 0 14px 40px -16px rgba(0, 0, 0, 0.6);
+    --shadow-pop: 0 30px 80px -20px rgba(0, 0, 0, 0.75),
+      0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  /* Regla de la app: MAYÚSCULAS solo en títulos (pantalla, tarjeta, diálogo), pestañas y menú; descripciones, ayudas, etiquetas, chips y botones en minúsculas normales (con `normal-case` se exceptúa uno). */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-transform: uppercase;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    letter-spacing: -0.01em;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--border-strong);
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  /*
+    Pantallas de auth (login/2FA/registro): sin sesión no hay marca de
+    negocio que mostrar, así que en vez del azul white-label se usa el mismo
+    acento cian de example.com — es lo primero que ve cualquiera antes de
+    entrar. Respeta el tema claro/oscuro de cada usuario (la cookie de
+    `data-theme` en <html>, ver theme.ts): solo el acento cambia, los
+    neutros de fondo/texto vienen del tema activo como en el resto del CRM.
+  */
+  .auth-shell {
+    --accent: #5b3df5;
+    --accent-hover: #7048ff;
+    --accent-soft: #d9d1ff;
+    --accent-tint: #efebff;
+    --accent-text: #4a2fd1;
+    --accent-fg: #ffffff;
+    --accent-veil: rgba(6, 18, 31, 0.28);
+  }
+  :root[data-theme="dark"] .auth-shell {
+    --accent: #7c5cff;
+    --accent-hover: #9378ff;
+    --accent-soft: #2a2160;
+    --accent-tint: #1a1540;
+    --accent-text: #b4a2ff;
+    --accent-fg: #ffffff;
+  }
+
+  /*
+    Logotipo de la pantalla de auth: dos PNG recortados del arte original
+    (public/brand/brand-logo-{light,dark}.png), uno con el wordmark en
+    tinta marino para fondo claro y otro en blanco para fondo oscuro — el
+    icono con degradado es el mismo en los dos. Se alternan por CSS puro
+    (sin JS) para que no haya parpadeo al cargar.
+  */
+  .auth-shell .auth-logo-light {
+    display: block;
+  }
+  .auth-shell .auth-logo-dark {
+    display: none;
+  }
+  :root[data-theme="dark"] .auth-shell .auth-logo-light {
+    display: none;
+  }
+  :root[data-theme="dark"] .auth-shell .auth-logo-dark {
+    display: block;
+  }
+
+  /* Mosaico de marca: degradado del acento, como el favicon */
+  .brand-tile {
+    background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  }
+
+  /* Rejilla difuminada del hero de la landing (login) */
+  .brand-grid {
+    /* Panal de abejas: hexágonos regulares (lado 32) que encajan al repetirse. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='55.4256' height='96' viewBox='0 0 55.4256 96'%3E%3Cpath d='M27.7128 0L55.4256 16L55.4256 48L27.7128 64L0 48L0 16Z M27.7128 64L27.7128 96' fill='none' stroke='%237c5cff' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 55.4256px 96px;
+    opacity: 0.35;
+    -webkit-mask-image: radial-gradient(
+      ellipse 90% 80% at 50% 20%,
+      #000 30%,
+      transparent 75%
+    );
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 20%, #000 30%, transparent 75%);
+  }
+
+  /* Textos de la cabecera del login: negro en claro, blanco en oscuro (para que se lean). */
+  .auth-shell .auth-tagline {
+    color: #000;
+  }
+  :root[data-theme="dark"] .auth-shell .auth-tagline {
+    color: #fff;
+  }
+
+  /* Resplandores suaves que flotan detrás del formulario */
+  .brand-glow {
+    position: absolute;
+    border-radius: 50%;
+    /* Sin filter: blur(90px) — el degradado ya se desvanece solo y el blur
+       sobre un elemento animado repintaba ~640px² difuminados en cada cuadro. */
+    pointer-events: none;
+    will-change: transform;
+  }
+  .brand-glow-a {
+    width: 640px;
+    height: 640px;
+    right: -160px;
+    top: -120px;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--accent) 16%, transparent),
+      transparent 65%
+    );
+    animation: brand-drift 14s ease-in-out infinite alternate;
+  }
+  .brand-glow-b {
+    width: 460px;
+    height: 460px;
+    left: -140px;
+    bottom: -180px;
+    background: radial-gradient(circle, rgba(0, 198, 245, 0.14), transparent 65%);
+    animation: brand-drift 18s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes brand-drift {
+    from {
+      transform: translate(0, 0) scale(1);
+    }
+    to {
+      transform: translate(-40px, 30px) scale(1.08);
+    }
+  }
+
+  /* Fondo del hilo: un leve resplandor del acento en la esquina, como en el
+     mockup de la landing. Si el navegador no sabe color-mix, queda el plano. */
+  .thread-bg {
+    background-color: var(--chat-bg);
+    background-image: radial-gradient(
+      circle at 82% 0%,
+      color-mix(in srgb, var(--accent) 7%, transparent),
+      transparent 55%
+    );
+  }
+
+  /* Etiqueta editorial en mono: "01 · BANDEJA", "ETAPA", "NOTAS" */
+  .kicker {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.1em] text-text-3;
+  }
+}
+
+/*
+  Safari en iOS hace zoom a la página cuando enfocas un campo cuya tipografía
+  mide menos de 16px, y luego no la devuelve: escribir en la Bandeja dejaba el
+  CRM descuadrado. Por debajo de `md` subimos el mínimo de TODO campo de texto
+  (los `select` quedan fuera: abren su propia rueda nativa y varios viven como
+  chips angostos). Va con `!important` a propósito — compite contra utilidades
+  de Tailwind (`text-sm`, `text-xs`) que ganan por especificidad de clase.
+*/
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Móvil: respeta la muesca/barra de gestos (viewport-fit=cover) y evita el rebote horizontal. */
+@media (max-width: 1023px) {
+  body { overflow-x: hidden; padding-bottom: env(safe-area-inset-bottom); }
+  button, [role="button"], a { touch-action: manipulation; }
+  header { padding-top: env(safe-area-inset-top); }
+}
+
+/* Cita en curso: parpadea con un aro del color de la cita (--live-ring). Sin movimiento si el sistema lo pide. */
+@keyframes booking-live-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--live-ring, rgba(13, 91, 255, 0.6));
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 0 4px transparent;
+    opacity: 0.55;
+  }
+}
+.booking-live {
+  animation: booking-live-pulse 1.3s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .booking-live {
+    animation: none !important;
+  }
+}
+
+/* Cita por resolver (ya terminó y nadie la cerró): parpadea en amarillo para llamar la atención. Opcional, apagado por defecto. */
+@keyframes booking-pending-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.75);
+    background-color: rgba(250, 204, 21, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(234, 179, 8, 0);
+    background-color: rgba(250, 204, 21, 0.05);
+  }
+}
+.booking-pending {
+  animation: booking-pending-pulse 1.6s ease-in-out infinite;
+  outline: 1px solid rgba(202, 138, 4, 0.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .booking-pending {
+    animation: none !important;
+    background-color: rgba(250, 204, 21, 0.22);
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "catalog_item" ADD COLUMN "tax_rate_bp" integer;

@@ -1,0 +1,26 @@
+/** Perfil de CPU en reposo: qué funciones consumen el hilo principal con la página quieta. */
+import { chromium } from "playwright";
+const BASE = process.env.APP_BASE_URL ?? "http://localhost:3000";
+const path = process.argv[2] ?? "/dashboard";
+const br = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome" });
+const ctx = await br.newContext({ viewport: { width: 1440, height: 900 }, locale: "es-MX" });
+await ctx.request.post(`${BASE}/api/auth/sign-in/email`, { data: { email: process.env.E2E_EMAIL, password: process.env.E2E_PASSWORD }, headers: { origin: BASE, "content-type": "application/json" } });
+const page = await ctx.newPage();
+await page.goto(BASE + path, { waitUntil: "load" });
+await page.waitForTimeout(4000);
+const cdp = await ctx.newCDPSession(page);
+await cdp.send("Profiler.enable");
+await cdp.send("Profiler.start");
+await page.waitForTimeout(6000);
+const { profile } = await cdp.send("Profiler.stop");
+const self = new Map();
+const dt = profile.timeDeltas;
+const byId = new Map(profile.nodes.map((n) => [n.id, n]));
+profile.samples.forEach((id, i) => { const n = byId.get(id); const k = `${n.callFrame.functionName || "(anon)"} ${n.callFrame.url.split("/").slice(-2).join("/")}:${n.callFrame.lineNumber}`; self.set(k, (self.get(k) ?? 0) + (dt[i] ?? 0)); });
+const total = [...self.values()].reduce((a, b) => a + b, 0) / 1000;
+const idle = (self.get("(idle) :-1") ?? 0) / 1000;
+console.log(`${path}: perfil 6 s · CPU activa ${(total - idle).toFixed(0)} ms (${(((total - idle) / 6000) * 100).toFixed(1)} %)`);
+[...self.entries()].filter(([k]) => !k.startsWith("(idle)")).sort((a, b) => b[1] - a[1]).slice(0, 12).forEach(([k, v]) => console.log(String(Math.round(v / 1000)).padStart(6), "ms", k));
+const dom = await page.evaluate(() => ({ nodes: document.getElementsByTagName("*").length, anim: document.getAnimations().length }));
+console.log("nodos DOM:", dom.nodes, "· animaciones CSS activas:", dom.anim);
+await br.close();

@@ -1,0 +1,1 @@
+ALTER TABLE "agenda_professional" ADD COLUMN "staff_prompt" text;

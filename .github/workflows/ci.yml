@@ -1,0 +1,78 @@
+name: CI
+
+# Corre en cada PR y en cada push a main: tipos, lint, pruebas unitarias y `build` (el build usa valores de relleno
+# para los secretos de runtime, ver BUILD_PLACEHOLDERS en src/lib/env.ts) para que un PR que no compila no llegue a main.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # La versión de pnpm sale de `packageManager` en package.json.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Tipos
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Pruebas unitarias
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      # Informativo: avisa de vulnerabilidades conocidas sin bloquear el PR (hoy hay avisos abiertos en better-auth).
+      - name: Auditoría de dependencias (producción)
+        run: pnpm audit --prod --audit-level=high
+        continue-on-error: true
+
+  # Los escenarios del agente, la agenda y los pagos contra un Postgres REAL (el resto de la suite usa PGlite en memoria,
+  # que no ve carreras entre conexiones ni diferencias con el servidor de producción). Incluye las pruebas de concurrencia.
+  postgres-real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      SIM_PG_URL: postgresql://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Escenarios y carreras contra Postgres real
+        run: pnpm exec vitest run tests/unit/sim

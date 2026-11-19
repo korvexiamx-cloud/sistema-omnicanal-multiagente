@@ -1,0 +1,468 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import {
+  AlertTriangle,
+  Check,
+  CheckCheck,
+  Clock3,
+  FileText,
+  MapPin,
+  Paperclip,
+  ScanText,
+  Smartphone,
+  Smile,
+  Sparkles,
+  UserRound,
+} from "lucide-react";
+import type { ReadingDto } from "@/lib/doc-insight";
+import type { MessageDto, MessageMediaDto } from "@/lib/types";
+import { cn } from "@/lib/utils";
+import { canReactOnChannel, reactionsFor } from "@/lib/reactions";
+import { ContactAvatar } from "@/components/avatar";
+import { formatBytes, mediaLabel, splitEmailSubject } from "./helpers";
+
+/**
+ * Un correo llega con el asunto como primera línea («Asunto: …»). En vez de un bloque
+ * plano, el asunto va como encabezado y el cuerpo debajo, separados por una línea fina.
+ */
+function MailText({ subject, body }: { subject: string; body: string }) {
+  return (
+    <span className="block">
+      <span className="block border-b border-border-strong pb-1 font-semibold leading-snug">{subject}</span>
+      {body && <span className="mt-1.5 block whitespace-pre-wrap break-words">{body}</span>}
+    </span>
+  );
+}
+
+function StatusTicks({ status }: { status: MessageDto["status"] }) {
+  const cls = "h-[13px] w-[13px]";
+  if (status === "pending") return <Clock3 className={cn(cls, "text-text-4")} strokeWidth={1.7} />;
+  if (status === "sent") return <Check className={cn(cls, "text-text-4")} strokeWidth={1.7} />;
+  if (status === "delivered")
+    return <CheckCheck className={cn(cls, "text-text-4")} strokeWidth={1.7} />;
+  if (status === "read")
+    return <CheckCheck className={cn(cls, "text-[#53bdeb]")} strokeWidth={1.7} />;
+  return <AlertTriangle className={cn(cls, "text-destructive")} strokeWidth={1.7} />;
+}
+
+type LocationPayload = {
+  latitude?: number;
+  longitude?: number;
+  name?: string;
+  address?: string;
+};
+
+type ContactPayload = {
+  name?: { formatted_name?: string; first_name?: string } | string;
+  phones?: { phone?: string }[];
+  phone?: string;
+};
+
+/**
+ * Chip «Leído por el sistema»: lo que el código (sin IA) entendió del archivo del cliente, con un resumen que se
+ * expande. Es lo mismo que recibe el agente, para que la persona vea en qué se basó.
+ */
+export function ReadingChip({ reading }: { reading: ReadingDto }) {
+  const label =
+    reading.status === "ok" ? "Leído por el sistema" : reading.status === "sin_texto" ? "Sin texto legible" : "No se pudo leer";
+  return (
+    <details className="group mt-1.5 min-w-[15rem] rounded-lg border border-border-strong bg-black/[0.03] text-xs dark:bg-white/[0.04]" data-no-translate>
+      <summary className="flex cursor-pointer list-none items-center gap-1.5 px-2 py-1 text-text-2">
+        <ScanText className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} />
+        <span className="whitespace-nowrap font-medium">{label}</span>
+        {reading.status === "ok" && <span className="truncate text-text-3">· {reading.kindLabel}</span>}
+      </summary>
+      <div className="space-y-1 border-t border-border-strong px-2 py-1.5">
+        <p className="text-text-2">{reading.summary}</p>
+        {reading.facts.length > 0 && (
+          <dl className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5">
+            {reading.facts.map((f) => (
+              <div key={f.label} className="contents">
+                <dt className="text-text-3">{f.label}</dt>
+                <dd className="break-words">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {reading.notes.map((n) => (
+          <p key={n} className="text-text-3">
+            {n}
+          </p>
+        ))}
+        {reading.excerpt && (
+          <pre className="max-h-40 overflow-auto whitespace-pre-wrap break-words rounded bg-black/[0.04] p-1.5 font-sans text-text-2 dark:bg-white/[0.06]">
+            {reading.excerpt}
+          </pre>
+        )}
+      </div>
+    </details>
+  );
+}
+
+/** 008 — Previsualización del adjunto de un mensaje, por tipo. */
+export function MediaBlock({ media }: { media: MessageMediaDto }) {
+  const src = `/api/media/${media.assetId}`;
+
+  if (media.kind === "location") {
+    const loc = (media.payload ?? {}) as LocationPayload;
+    const coords =
+      typeof loc.latitude === "number" && typeof loc.longitude === "number"
+        ? `${loc.latitude.toFixed(5)}, ${loc.longitude.toFixed(5)}`
+        : null;
+    return (
+      <span className="flex items-start gap-1.5">
+        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" strokeWidth={1.7} />
+        <span className="min-w-0">
+          <span className="block font-medium">{loc.name ?? "Ubicación"}</span>
+          {loc.address && (
+            <span className="block text-xs text-text-3">{loc.address}</span>
+          )}
+          {coords && (
+            <a
+              className="text-xs text-brand underline-offset-2 hover:underline"
+              href={`https://maps.google.com/?q=${loc.latitude},${loc.longitude}`}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              {coords} — abrir mapa
+            </a>
+          )}
+        </span>
+      </span>
+    );
+  }
+
+  if (media.kind === "contacts") {
+    const list = Array.isArray(media.payload)
+      ? (media.payload as ContactPayload[])
+      : [];
+    return (
+      <span className="flex flex-col gap-1">
+        {list.length ? (
+          list.map((c, i) => {
+            const name =
+              typeof c.name === "string"
+                ? c.name
+                : c.name?.formatted_name ?? c.name?.first_name ?? "Contacto";
+            const phone = c.phones?.[0]?.phone ?? c.phone ?? null;
+            return (
+              <span key={i} className="flex items-center gap-1.5">
+                <UserRound className="h-4 w-4 shrink-0 text-brand" strokeWidth={1.7} />
+                <span>
+                  <span className="block font-medium">{name}</span>
+                  {phone && (
+                    <span className="block text-xs text-text-3">{phone}</span>
+                  )}
+                </span>
+              </span>
+            );
+          })
+        ) : (
+          <span className="text-text-3">Contacto compartido</span>
+        )}
+      </span>
+    );
+  }
+
+  if (media.fetchStatus !== "available") {
+    return (
+      <span className="inline-flex items-center gap-1.5 text-text-3">
+        <Paperclip className="h-3.5 w-3.5" strokeWidth={1.7} />
+        {mediaLabel(media.kind)}
+        {media.fetchStatus === "failed"
+          ? " — contenido no disponible"
+          : " — descargando…"}
+      </span>
+    );
+  }
+
+  if (media.kind === "image" || media.kind === "sticker") {
+    return (
+      <a href={src} target="_blank" rel="noreferrer noopener" title="Ver completa">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={src}
+          alt={media.caption ?? mediaLabel(media.kind)}
+          className="max-h-72 max-w-full rounded-md object-contain"
+          loading="lazy"
+        />
+      </a>
+    );
+  }
+  if (media.kind === "video") {
+    return (
+      <video controls preload="metadata" className="max-h-72 max-w-full rounded-md">
+        <source src={src} type={media.mimeType ?? undefined} />
+      </video>
+    );
+  }
+  if (media.kind === "audio") {
+    return <audio controls preload="metadata" src={src} className="max-w-full" />;
+  }
+  // document
+  return (
+    <a
+      className="flex items-center gap-2 rounded-md border border-border-strong bg-background px-2.5 py-2 hover:bg-subtle"
+      href={src}
+      download={media.fileName ?? undefined}
+      target="_blank"
+      rel="noreferrer noopener"
+    >
+      <FileText className="h-6 w-6 shrink-0 text-brand" strokeWidth={1.5} />
+      <span className="min-w-0">
+        <span className="block truncate font-medium">
+          {media.fileName ?? "Documento"}
+        </span>
+        {media.fileSize != null && (
+          <span className="block text-xs text-text-3">
+            {formatBytes(media.fileSize)}
+          </span>
+        )}
+      </span>
+    </a>
+  );
+}
+
+function dayLabel(iso: string): string {
+  const d = new Date(iso);
+  const today = new Date();
+  const yesterday = new Date(today.getTime() - 86400000);
+  if (d.toDateString() === today.toDateString()) return "Hoy";
+  if (d.toDateString() === yesterday.toDateString()) return "Ayer";
+  return d.toLocaleDateString("es-MX", { day: "numeric", month: "long" });
+}
+
+function bubbleTime(iso: string): string {
+  return new Date(iso).toLocaleTimeString("es-MX", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+}
+
+export function MessageThread({
+  messages,
+  agentNames = {},
+  agentPhotos = {},
+  channel,
+  onReact,
+}: {
+  messages: MessageDto[];
+  /** Canal de la conversación: en Messenger/Instagram se puede reaccionar a los mensajes del cliente. */
+  channel?: string;
+  /** Pone (emoji) o quita (null) la reacción del negocio a un mensaje del cliente. */
+  onReact?: (messageId: string, emoji: string | null) => void;
+  /** userId → nombre del agente, para firmar quién respondió. */
+  agentNames?: Record<string, string>;
+  /** userId → foto del agente (sin foto, iniciales). */
+  agentPhotos?: Record<string, string>;
+}) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [pickerFor, setPickerFor] = useState<string | null>(null);
+  const canReact = Boolean(onReact && channel && canReactOnChannel(channel));
+  const options = channel ? reactionsFor(channel) : [];
+
+  useEffect(() => {
+    if (!pickerFor) return;
+    const close = () => setPickerFor(null);
+    document.addEventListener("click", close);
+    return () => document.removeEventListener("click", close);
+  }, [pickerFor]);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [messages.length]);
+
+  return (
+    <div
+      ref={scrollRef}
+      className="thread-bg flex flex-1 flex-col gap-[3px] overflow-y-auto px-3 py-5 sm:px-[6%]"
+    >
+      {messages.map((m, i) => {
+        const prev = messages[i - 1];
+        const newDay =
+          !prev ||
+          new Date(prev.createdAt).toDateString() !==
+            new Date(m.createdAt).toDateString();
+        const grouped =
+          !newDay && prev !== undefined && prev.direction === m.direction;
+        const out = m.direction === "out";
+
+        return (
+          <div key={m.id}>
+            {newDay && (
+              <div className="my-3 flex justify-center">
+                <span className="kicker rounded-full border border-border-strong bg-background px-3 py-1 text-text-2 shadow-sm">
+                  {dayLabel(m.createdAt)}
+                </span>
+              </div>
+            )}
+            <div
+              className={cn(
+                "flex",
+                "group items-center gap-1",
+                out ? "justify-end" : "justify-start",
+                grouped ? "mt-[3px]" : "mt-2.5"
+              )}
+            >
+              <div
+                className={cn(
+                  // En el teléfono la burbuja necesita casi todo el renglón:
+                  // con 64% cada mensaje se parte en tres líneas.
+                  // Burbujas del mockup de la landing: el cliente entra en
+                  // verde WhatsApp, el CRM contesta con el lavado del acento.
+                  "max-w-[85%] rounded-[14px] border px-3 pb-1.5 pt-2 text-[13.5px] leading-[1.45] shadow-sm sm:max-w-[64%]",
+                  out
+                    ? "border-bubble-out-border bg-bubble-out text-bubble-out-text"
+                    : "border-bubble-in-border bg-bubble-in",
+                  !grouped && (out ? "rounded-tr-[5px]" : "rounded-tl-[5px]")
+                )}
+              >
+                {m.media ? (
+                  <span className="block">
+                    <MediaBlock media={m.media} />
+                    {!out && m.media.reading && <ReadingChip reading={m.media.reading} />}
+                    {m.media.caption && (
+                      <span data-no-translate className="mt-1 block whitespace-pre-wrap break-words">
+                        {m.media.caption}
+                      </span>
+                    )}
+                    {/* Lo que dijo el cliente en su nota de voz (la transcripción): sin esto el audio se veía «en blanco». */}
+                    {!out && m.type === "audio" && m.text && (
+                      <span data-no-translate className="mt-1 block whitespace-pre-wrap break-words text-[13px] italic text-text-2">
+                        🎙️ {m.text}
+                      </span>
+                    )}
+                  </span>
+                ) : m.type === "text" || m.type === "template" ? (
+                  <span data-no-translate className="whitespace-pre-wrap break-words">
+                    {m.sentByUserId && agentNames[m.sentByUserId] && (
+                      <>
+                        <span className="mr-1 inline-block align-text-bottom">
+                          <ContactAvatar name={agentNames[m.sentByUserId]!} seed={m.sentByUserId} photoUrl={agentPhotos[m.sentByUserId]} size="xs" />
+                        </span>
+                        <strong>{agentNames[m.sentByUserId]}: </strong>
+                      </>
+                    )}
+                    {(() => {
+                      const mail = splitEmailSubject(m.text);
+                      return mail ? <MailText subject={mail.subject} body={mail.body} /> : m.text;
+                    })()}
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 text-text-3">
+                    <Paperclip className="h-3.5 w-3.5" strokeWidth={1.7} />
+                    {mediaLabel(m.type)}
+                    {m.text ? ` — ${m.text}` : ""}
+                  </span>
+                )}
+                <span className="float-right ml-2 mt-1 flex items-center gap-1">
+                  {m.aiGenerated && (
+                    <span
+                      className="inline-flex items-center gap-0.5 text-xs font-medium text-brand"
+                      title="Respuesta generada por IA"
+                    >
+                      <Sparkles className="h-3 w-3" strokeWidth={1.7} /> IA
+                    </span>
+                  )}
+                  {m.origin === "manual" && (
+                    <span
+                      className="inline-flex items-center gap-0.5 text-xs font-medium text-text-3"
+                      title="Enviado a mano desde la app de WhatsApp Business"
+                    >
+                      <Smartphone className="h-3 w-3" strokeWidth={1.7} /> Celular
+                    </span>
+                  )}
+                  <span className="font-mono text-xs tracking-[0.04em] text-text-3">
+                    {bubbleTime(m.createdAt)}
+                  </span>
+                  {out && <StatusTicks status={m.status} />}
+                </span>
+                {(m.reactionIn || m.reactionOut) && (
+                  <span className="mt-1 flex clear-both flex-wrap gap-1">
+                    {m.reactionIn && (
+                      <span
+                        className="rounded-full border border-border-strong bg-background px-1.5 text-xs leading-5"
+                        title="Reacción del cliente"
+                      >
+                        {m.reactionIn}
+                      </span>
+                    )}
+                    {m.reactionOut && (
+                      <span
+                        className="rounded-full border border-brand bg-background px-1.5 text-xs leading-5"
+                        title="Tu reacción"
+                      >
+                        {m.reactionOut}
+                      </span>
+                    )}
+                  </span>
+                )}
+                {out && m.status === "failed" && (
+                  // El triángulo solo decía "algo falló". El motivo lo manda
+                  // Meta y lo guardábamos sin enseñarlo nunca.
+                  <p className="mt-1.5 flex items-start gap-1.5 rounded-md border border-danger-soft bg-danger-tint px-2 py-1.5 text-xs leading-snug text-danger-text">
+                    <AlertTriangle
+                      className="mt-[1px] h-3.5 w-3.5 shrink-0"
+                      strokeWidth={1.8}
+                    />
+                    <span>
+                      <span className="font-semibold uppercase">No se entregó.</span>{" "}
+                      {m.error ?? "Meta no informó el motivo."}
+                    </span>
+                  </p>
+                )}
+              </div>
+              {canReact && !out && (
+                <div className="relative">
+                  <button
+                    type="button"
+                    aria-label="Reaccionar a este mensaje"
+                    title="Reaccionar"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setPickerFor((cur) => (cur === m.id ? null : m.id));
+                    }}
+                    className={cn(
+                      "rounded-full p-1 text-text-3 transition-opacity hover:bg-subtle hover:text-foreground focus:opacity-100",
+                      pickerFor === m.id || m.reactionOut ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                    )}
+                  >
+                    <Smile className="h-4 w-4" strokeWidth={1.7} />
+                  </button>
+                  {pickerFor === m.id && (
+                    <div
+                      role="menu"
+                      className="absolute left-0 top-full z-20 mt-1 flex gap-0.5 rounded-full border border-border-strong bg-background p-1 shadow-md"
+                    >
+                      {options.map((emoji) => (
+                        <button
+                          key={emoji}
+                          type="button"
+                          role="menuitem"
+                          aria-label={`Reaccionar con ${emoji}`}
+                          onClick={() => {
+                            setPickerFor(null);
+                            onReact?.(m.id, m.reactionOut === emoji ? null : emoji);
+                          }}
+                          className={cn(
+                            "rounded-full px-1.5 py-0.5 text-lg leading-none hover:bg-subtle",
+                            m.reactionOut === emoji && "bg-subtle"
+                          )}
+                        >
+                          {emoji}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
