@@ -107,8 +107,8 @@ alternativas frescas en vez de una promesa falsa.
 La cita reparte tu **enlace fijo** (la sala de siempre, sin conectar nada). Si
 tu proveedor de reuniones falla, la cita **se agenda igual** con el enlace
 pendiente de reintentar: un tercero caído no te cuesta la conversión. Los
-conectores de Zoom y Google Meet se retiraron; el motor conserva el contrato de
-conectores ([`docs/adr-002-conectores-de-agenda.md`](docs/adr-002-conectores-de-agenda.md)).
+conector de Zoom se retiró; Google Meet (un enlace por cita) y el enlace fijo siguen
+disponibles, y el motor conserva el contrato de conectores ([`docs/adr-002-conectores-de-agenda.md`](docs/adr-002-conectores-de-agenda.md)).
 
 ### 💳 Pagos con Stripe (opcional, apagado por defecto)
 
@@ -186,6 +186,64 @@ se cierra tras la primera organización); token de WhatsApp cifrado en reposo
 (AES-256-GCM),
 webhook autenticado en dos capas y cero dependencias de runtime más allá de
 Meta y tu proveedor LLM opcional.
+
+## Todo lo que hace el sistema
+
+Un resumen completo, por área. Lo marcado como *(opcional)* se enciende con una bandera de despliegue y, apagado, no
+aparece ni pide credenciales. Los detalles de cada pieza están en las secciones de arriba y en [`CLAUDE.md`](CLAUDE.md).
+
+### 💬 Comunicación con tus clientes
+- **Bandeja omnicanal en tiempo real** (SSE, sin recargar): WhatsApp (Cloud API de Meta), Instagram, Messenger, Telegram,
+  correo (IMAP/SMTP) y **chat web** (widget que pegas en tu página); los canales distintos de WhatsApp se
+  encienden con `CHANNELS`. Asignación de chats, traspaso a una persona,
+  ventana de mensajería de cada canal visible, respuestas rápidas, macros y envío manual de productos, lugares o perfiles.
+- **Notas de voz**: el sistema entiende los audios del cliente y puede responder con voz (OpenAI o Fish Audio).
+- **Comentarios de Facebook e Instagram**: respuesta pública y mensaje privado, con texto fijo o con IA, y reglas
+  distintas por publicación.
+- **Plantillas de WhatsApp** con variables y aprobación de Meta sincronizada.
+- **Mensajería masiva** *(opcional)* con opt-in real. **Publicaciones en redes** *(opcional)*, ahora o programadas.
+
+### 🤖 Agente de IA
+- **Uno o varios agentes por negocio** (según el plan), cada uno asignado a los canales que quieras.
+- **Comportamiento por secciones** (identidad, tono, instrucciones, qué no hacer, cuándo pasar a una persona) y reglas
+  base de seguridad siempre presentes.
+- **Tu conocimiento**: preguntas y respuestas, bloques libres, PDF, páginas web, CSV y NocoDB *(opcional)*; el agente
+  recibe solo los fragmentos relevantes a la pregunta.
+- **Lee lo que manda el cliente sin gastar IA**: PDF, Excel, Word, fotos (con OCR) y videos.
+- **Acciones reales**: ofrecer y reservar citas, mandar fichas del catálogo con foto o video, links de pago, pedir ayuda
+  al dueño y registrar tickets.
+- **Modo staff** (responde distinto a tu equipo: citas de hoy, cobros, tareas) y **modo clientes** (reconoce a un cliente
+  registrado y le atiende con los datos de su cuenta).
+- **Laboratorio** *(opcional)*: clientes simulados evalúan al agente en un sandbox que nunca envía mensajes reales.
+- **Proveedor de IA elegible**: OpenAI, Anthropic u OpenRouter. O conecta tu propio cerebro por `/api/bot/*`.
+
+### 📈 Ventas y operación
+- **Contactos y pipeline** con cinco etapas fijas, prioridad automática de cada trato e historial de servicios.
+- **Tareas y tickets** ligados a contactos y conversaciones.
+- **Catálogo** con 20 formas de vender (productos, servicios, vehículos, inmuebles, cursos, viajes…), campos con tipo
+  (fechas, montos, medidas) y varias fotos o videos por artículo.
+- **Agenda** *(opcional)*: horarios por persona, ubicaciones con aforo, huecos reales, una cita activa por contacto,
+  horario extra por fecha, avisos al equipo y enlace fijo o Google Meet.
+- **Cobros**: links de Stripe, Mercado Pago o PayPal, y pagos manuales (efectivo, transferencia, terminal).
+- **Cotizaciones, recibos y facturas en PDF**, con vigencia y envío por el chat.
+- **Tarjetas de cliente frecuente** con sellos, premios y página pública para cada cliente.
+- **Informes y utilidades por giro** *(opcional)*: formatos y calculadoras para 40 giros; elegir giro no cambia al agente.
+- **Automatizaciones**: flujos por evento o por tiempo, con ramas «si… / si no…», macros y webhooks de salida.
+- **Dashboard y reportes** con el estado de tu operación.
+
+### 👥 Equipo y administración
+- **Multi-usuario** con **roles y permisos** configurables, perfiles de equipo, chat interno con archivos y mensajes 1 a 1.
+- **Bitácora de seguridad** (quién hizo qué y cuándo, con filtros y CSV) y **verificación en dos pasos**.
+- **Marca por negocio** (nombre, color y logo), tema claro u oscuro y español o inglés.
+- **Panel de administración integrado** en `/admin` para quien opera varios negocios: clientes, planes, cobros con
+  Stripe, contabilidad, consumo de IA y chat de soporte.
+
+### 🏗️ Arquitectura y despliegue
+- **Multi-negocio o una instancia por cliente**, con el mismo código: `PLATFORM_MODE=on` aloja varios negocios; `off`
+  es una instalación dedicada. Cada negocio ve solo sus datos.
+- **Self-hosted**: tu servidor, tu base de datos PostgreSQL, tus datos. Docker, Coolify o docker compose con Caddy.
+- **Seguridad**: secretos cifrados en reposo (AES-256-GCM), webhooks firmados e idempotentes, guardia contra SSRF,
+  cabeceras de seguridad y sandbox que impide enviar mensajes reales desde pruebas.
 
 ## Requisitos
 
@@ -525,7 +583,6 @@ La versión vive en `package.json` y se sube en el PR que publica el cambio.
 ## Roadmap
 
 - Multimedia completa en la bandeja (hoy: indicador de tipo).
-- RAG para knowledge bases grandes (hoy: se inyecta completo con aviso de tamaño).
 - Personas configurables del Laboratorio y comparativas entre corridas.
 - Borrado de plantillas desde la app.
 - Analytics de conversación y plantillas.
@@ -567,8 +624,26 @@ modifique con un asistente de IA: specs y decisiones de diseño en
 
 ## Licencia
 
-[MIT](LICENSE) — úsalo, véndelo instalado, modifícalo. Si te sirve, una ⭐ al
-repo ayuda a que más gente lo encuentre.
+Open CRM es **software libre y de código abierto** bajo la [licencia MIT](LICENSE): gratis, sin cuotas por usuario ni
+por instalación, y sin que tengas que pedir permiso a nadie.
+
+**Puedes**
+- usarlo en tu negocio o en el de tus clientes, también con fines comerciales;
+- instalarlo para otros y cobrar por implementarlo, configurarlo o darle soporte;
+- modificarlo, adaptarlo a tu marca y mantener tus cambios en privado;
+- distribuirlo o publicarlo, con o sin modificaciones.
+
+**Solo te pedimos**
+- conservar el aviso de copyright y el texto de la licencia en las copias o partes sustanciales que distribuyas.
+
+**Ten presente**
+- El software se entrega «tal cual», **sin garantía** de ningún tipo (así lo dice la licencia MIT).
+- WhatsApp, Instagram, Messenger, Stripe, OpenAI, Anthropic y demás servicios que conectes son de sus respectivos
+  dueños y tienen sus propios términos; usarlos es responsabilidad de quien los configura.
+- Las dependencias de terceros conservan sus propias licencias.
+- Si envías una contribución, se entiende que la ofreces bajo esta misma licencia.
+
+Si te sirve, una ⭐ al repo ayuda a que más gente lo encuentre.
 
 <!-- Descomenta esta sección cuando tengas tu cuenta de donaciones y pon tu enlace real
 (el mismo que en .github/FUNDING.yml):
