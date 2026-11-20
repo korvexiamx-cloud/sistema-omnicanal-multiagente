@@ -18,6 +18,7 @@ import {
 import { UsageSummary } from "@/components/admin-panel/usage-summary";
 import { Card2, PageBody, Panel, StateBadge, fmtDate, usd } from "@/components/admin-panel/ui";
 
+import { requirePanelPage } from "@/server/admin/guard";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Cliente" };
 
@@ -34,6 +35,7 @@ function Fact({ k, v, sub }: { k: string; v: string; sub?: string }) {
 }
 
 export default async function ClientPage({ params }: { params: Promise<{ id: string }> }) {
+  await requirePanelPage(); // el layout no se re-ejecuta al navegar: cada página se protege sola
   const { id } = await params;
   const c = (await listClientOrganizations()).find((x) => x.id === id);
   if (!c) notFound();

@@ -4,10 +4,12 @@ import { recentStripePayments, stripePaymentsByClient, stripeTotalsByCurrency } 
 import { DeletePaymentButton } from "@/components/admin-panel/plan-forms";
 import { Card2, Empty, PageBody, Stat, fmtDate, money, tableWrap, td, th } from "@/components/admin-panel/ui";
 
+import { requirePanelPage } from "@/server/admin/guard";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Contabilidad" };
 
 export default async function AccountingPage() {
+  await requirePanelPage(); // el layout no se re-ejecuta al navegar: cada página se protege sola
   const [totals, byClient, payments] = await Promise.all([stripeTotalsByCurrency(), stripePaymentsByClient(), recentStripePayments(200)]);
   const multi = totals.length > 1;
   return (

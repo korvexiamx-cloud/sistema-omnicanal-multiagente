@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card2, Empty, PageBody, Stat, tableWrap, td, th, usd } from "@/components/admin-panel/ui";
 
+import { requirePanelPage } from "@/server/admin/guard";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "API de IA" };
 
@@ -18,6 +19,7 @@ const monthLabel = (m: string) => `${MESES[Number(m.slice(5, 7)) - 1]} ${m.slice
 const mxn = (n: number, r: number) => (n * r).toLocaleString("es-MX", { style: "currency", currency: "MXN" });
 
 export default async function AiUsagePage({ searchParams }: { searchParams: Promise<{ month?: string }> }) {
+  await requirePanelPage(); // el layout no se re-ejecuta al navegar: cada página se protege sola
   const sp = await searchParams;
   const months = lastMonths(12);
   const month = sp.month && /^\d{4}-\d{2}$/.test(sp.month) ? sp.month : months[0]!;
