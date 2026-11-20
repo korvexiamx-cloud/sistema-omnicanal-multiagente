@@ -6,6 +6,7 @@ import { listSignupRequests, type SignupRequestView } from "@/server/signup/serv
 import { ApproveSignup, RejectSignup, TrialDaysForm } from "@/components/admin-panel/signup-forms";
 import { Card2, Empty, PageBody, Panel, fmtDate } from "@/components/admin-panel/ui";
 
+import { requirePanelPage } from "@/server/admin/guard";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Solicitudes" };
 
@@ -50,6 +51,7 @@ function Request({ r }: { r: SignupRequestView }) {
 }
 
 export default async function SignupsPage() {
+  await requirePanelPage(); // el layout no se re-ejecuta al navegar: cada página se protege sola
   const [requests, trial] = await Promise.all([listSignupRequests(), getTrialConfig()]);
   const pending = requests.filter((r) => r.status === "pending" || r.status === "pending_verification");
   return (

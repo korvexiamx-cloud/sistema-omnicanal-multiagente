@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /**
@@ -98,5 +99,16 @@ describe("puerta del panel de administración", () => {
     expect(await actions.savePlanAction(null, f({ name: "", price: "10" }))).toMatchObject({ error: "Ponle nombre al plan" });
     expect(await actions.savePlanAction(null, f({ name: "P", price: "10", billingCycle: "dias" }))).toMatchObject({ error: expect.stringContaining("cuántos días") });
     expect(await actions.deleteClientAction(null, f({ id: "o" }))).toMatchObject({ error: expect.stringContaining("nombre del negocio") });
+  });
+});
+
+describe("cada página del panel se protege sola", () => {
+  // El layout no se vuelve a ejecutar al navegar y una petición RSC puede pedir solo la página: la guarda va en CADA page.tsx.
+  const pages = ["accounting", "ai-usage", "clients", "clients/[id]", "payment-format", "signups", "support"];
+  it.each(pages)("%s llama a requirePanelPage antes de leer datos", (p) => {
+    const src = readFileSync(`src/app/(app)/admin/(panel)/${p}/page.tsx`, "utf8");
+    const call = src.indexOf("await requirePanelPage()");
+    expect(call).toBeGreaterThan(-1);
+    expect(src.slice(0, call)).toMatch(/export default async function/);
   });
 });

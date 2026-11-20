@@ -6,10 +6,12 @@ import { listOperatorPlans } from "@/server/admin/operator-plans";
 import { DisconnectStripe, EnabledPlansForm, StripeKeyForm, WebhookForm } from "@/components/admin-panel/plan-forms";
 import { PageBody, Panel, Stat } from "@/components/admin-panel/ui";
 
+import { requirePanelPage } from "@/server/admin/guard";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Formato de pago" };
 
 export default async function PaymentFormatPage() {
+  await requirePanelPage(); // el layout no se re-ejecuta al navegar: cada página se protege sola
   const cfg = await stripeConfig();
   const plans = cfg.connected ? await listOperatorPlans() : [];
   const origin = getEnv().APP_BASE_URL.replace(/\/+$/, "");

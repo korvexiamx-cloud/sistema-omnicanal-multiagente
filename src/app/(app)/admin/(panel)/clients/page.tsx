@@ -14,6 +14,7 @@ import { CreateClientForm } from "@/components/admin-panel/client-forms";
 import { DeletePlan, PlanForm, SyncPlanClients } from "@/components/admin-panel/plan-forms";
 import { Card2, Empty, PageBody, Panel, Stat, Stats, StateBadge, fmtDate, tableWrap, td, th } from "@/components/admin-panel/ui";
 
+import { requirePanelPage } from "@/server/admin/guard";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Clientes" };
 
@@ -51,6 +52,7 @@ const SUBTABS = [
 ];
 
 export default async function ClientsPage({ searchParams }: { searchParams: Promise<{ q?: string; estado?: string; tab?: string }> }) {
+  await requirePanelPage(); // el layout no se re-ejecuta al navegar: cada página se protege sola
   const sp = await searchParams;
   const q = (sp.q ?? "").trim().toLowerCase();
   const filter = (FILTERS.find((f) => f.id === sp.estado)?.id ?? "todas") as FilterId;
