@@ -5,7 +5,7 @@ import { prepareLogo } from "@/server/admin/pdf-image";
 import { buildStatementPdf, type StatementData } from "@/server/admin/statement-pdf";
 
 const base: StatementData = {
-  issuerName: "Open CRM",
+  issuerName: "Sistema Omnicanal",
   issuedAt: new Date("2026-09-21T12:00:00Z"),
   statementNumber: "EC-20260921-AB12",
   client: {

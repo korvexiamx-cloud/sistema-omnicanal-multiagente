@@ -6,7 +6,7 @@
  *
  * Por defecto es un ENSAYO: no toca nada, solo imprime el plan y escribe `fleet/out/<slug>.env` (secretos reales, está
  * en .gitignore; guárdalo en tu gestor de contraseñas). Opciones:
- *   --imagen ghcr.io/<org>/open-crm   imagen (por defecto la de la variable FLEET_IMAGE)
+ *   --imagen ghcr.io/<org>/sistema-omnicanal-multiagente   imagen (por defecto la de la variable FLEET_IMAGE)
  *   --version 3.1.0                     etiqueta de la imagen (por defecto «latest»)
  *   --admin-remoto                      deja PLATFORM_ADMIN_API=on (el operador administra a distancia)
  *   --canario                           marca la instancia como canario en el registro

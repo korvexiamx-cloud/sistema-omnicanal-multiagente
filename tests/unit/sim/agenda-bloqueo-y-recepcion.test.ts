@@ -44,6 +44,8 @@ describe("agenda · cita de recepción", () => {
     const { createSessionBooking } = await import("@/server/agenda/service");
     const slot = new Date(Date.now() + 5 * 86_400_000);
     slot.setUTCHours(17, 0, 0, 0);
+    // El horario de la simulación es de lunes a viernes: si cae en fin de semana, la prueba fallaba según el día.
+    while (slot.getUTCDay() === 0 || slot.getUTCDay() === 6) slot.setUTCDate(slot.getUTCDate() + 1);
     const r = await createSessionBooking({
       organizationId: sim.organizationId, contactId: conv.contactId, startUtc: slot.toISOString(), source: "manual", requireOffer: false,
     } as never);

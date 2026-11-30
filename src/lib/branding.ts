@@ -69,7 +69,7 @@ export type Branding = {
  */
 
 export const DEFAULT_BRANDING: Branding = {
-  name: "Open CRM",
+  name: "Sistema Omnicanal",
   // El azul eléctrico de example.com: la instancia recién instalada se ve
   // igual que la landing. Una agencia lo cambia en Configuración → Marca.
   accent: "#0d5bff",

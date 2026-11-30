@@ -4,10 +4,10 @@ import { OPERATOR_DEFAULTS, resolveOperator, toPublicOperator } from "@/lib/oper
 describe("operador de la instancia", () => {
   it("sin variables, los valores son los de siempre (nada cambia en una instancia existente)", () => {
     expect(resolveOperator({})).toEqual(OPERATOR_DEFAULTS);
-    expect(OPERATOR_DEFAULTS.name).toBe("Open CRM");
-    expect(OPERATOR_DEFAULTS.shortName).toBe("Open CRM");
+    expect(OPERATOR_DEFAULTS.name).toBe("Sistema Omnicanal");
+    expect(OPERATOR_DEFAULTS.shortName).toBe("Sistema Omnicanal");
     expect(OPERATOR_DEFAULTS.supportLabel).toBe("SOPORTE");
-    expect(OPERATOR_DEFAULTS.platformName).toBe("Open CRM");
+    expect(OPERATOR_DEFAULTS.platformName).toBe("Sistema Omnicanal");
   });
 
   it("con solo OPERATOR_NAME, el producto, el soporte y la forma corta salen de ese nombre (sin heredar el nombre por defecto)", () => {
@@ -66,7 +66,7 @@ describe("traducción de los textos que nombran al operador", () => {
     const { buildTranslator } = await import("@/lib/i18n-dom");
     const { DICT_EN } = await import("@/lib/i18n-dict-en");
     const tr = buildTranslator(DICT_EN);
-    expect(tr("; ya los usas. Pide a Open CRM más.")).toBe("; you already use them. Ask Open CRM for more.");
+    expect(tr("; ya los usas. Pide a Sistema Omnicanal más.")).toBe("; you already use them. Ask Sistema Omnicanal for more.");
     expect(tr("; ya los usas. Pide a Acme más.")).toBe("; you already use them. Ask Acme for more.");
     expect(tr("La conexión de Instagram la activa Acme por ti: escríbenos y dejamos tu cuenta lista.")).toBe(
       "Acme sets up the Instagram connection for you: write to us and we'll get your account ready."

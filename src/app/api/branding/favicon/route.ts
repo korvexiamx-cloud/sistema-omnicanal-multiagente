@@ -29,7 +29,7 @@ function cabeceras(mime: string, cacheable: boolean): HeadersInit {
 
 /**
  * El icono de la pestaña. **Ruta pública** y **fija**: es el icono de la
- * instancia Open CRM, el mismo con o sin sesión y sin importar la
+ * instancia Sistema Omnicanal, el mismo con o sin sesión y sin importar la
  * organización logueada — un cliente puede cambiar el logo del menú lateral
  * (`Ajustes → Marca`) pero NUNCA el de la pestaña del navegador, que es de
  * el operador, no del negocio.
