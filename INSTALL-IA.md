@@ -46,6 +46,7 @@
 | `ENCRYPTION_KEY` | generado (base64, 44 caracteres) |
 | `META_WEBHOOK_VERIFY_TOKEN` | generado |
 | `META_GRAPH_API_VERSION` | `v25.0` |
+| `MEDIA_DIR` | `/data/media` |
 | `AI_PROVIDER` | `openai`, `anthropic` u `openrouter`, según lo que dio el usuario |
 | `AI_API_KEY` | del usuario (si la dio) |
 | `AI_MODEL` | si hay key: sugiere `gpt-4o-mini` (openai), `claude-sonnet-4-5` (anthropic) o `anthropic/claude-sonnet-4.5` (openrouter), u otro a elección |
@@ -63,6 +64,8 @@
    keys. Asigna el dominio del usuario con HTTPS.
 3. **Variables**: configura las variables de la tabla en la app (runtime, no
    build). `DATABASE_URL` apunta al host interno del paso 1.
+   Agrega además un **almacenamiento persistente** montado en `/data/media`:
+   sin él, los adjuntos se pierden en cada despliegue.
 4. **Sin Pre-Deployment Command**: las migraciones corren solas al arrancar el
    contenedor (`node migrate.mjs && node server.js`).
 5. **Despliega** y espera el healthcheck verde (`/api/health`; el start-period
