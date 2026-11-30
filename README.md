@@ -652,8 +652,9 @@ Si te sirve, una ⭐ al repo ayuda a que más gente lo encuentre.
 El sistema es gratis. Si te ahorra trabajo, puedes apoyar su mantenimiento con una aportación voluntaria por
 transferencia (SPEI, desde México):
 
-- **CLABE:** _próximamente_
-- **Beneficiario:** Mario Mendoza
+- **CLABE:** 012 180 01584177354 1
+- **Beneficiario:** KORVEX IA MX
+- **Banco:** BBVA
 - **Concepto:** Apoyo Sistema Omnicanal
 
 Es una aportación voluntaria: no es un donativo deducible de impuestos ni se emite comprobante fiscal de donativo.
