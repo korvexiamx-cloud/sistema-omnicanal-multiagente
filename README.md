@@ -2,6 +2,8 @@
 
 **CRM multiplataforma con multiagente, multiagenda y contenido multimedia. Gratis y de código abierto.**
 
+📘 **[Ayuda: cómo instalarlo paso a paso y qué VPS recomendamos](docs/AYUDA-INSTALACION.md)**
+
 [![CI](https://github.com/korvexiamx-cloud/sistema-omnicanal-multiagente/actions/workflows/ci.yml/badge.svg)](https://github.com/korvexiamx-cloud/sistema-omnicanal-multiagente/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -246,6 +248,12 @@ aparece ni pide credenciales. Los detalles de cada pieza están en las secciones
 - **Self-hosted**: tu servidor, tu base de datos PostgreSQL, tus datos. Docker, Coolify o docker compose con Caddy.
 - **Seguridad**: secretos cifrados en reposo (AES-256-GCM), webhooks firmados e idempotentes, guardia contra SSRF,
   cabeceras de seguridad y sandbox que impide enviar mensajes reales desde pruebas.
+
+## Ayuda: dónde instalarlo
+
+Recomendamos un **VPS de Hostinger, plan KVM 2** (2 vCPU, 8 GB de RAM), con la plantilla **Ubuntu 24.04 with
+Coolify**. La [guía de ayuda](docs/AYUDA-INSTALACION.md) explica precios, dominio, base de datos, variables,
+respaldos y problemas comunes.
 
 ## Requisitos
 
