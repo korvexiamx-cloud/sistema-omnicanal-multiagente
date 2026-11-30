@@ -4,7 +4,7 @@ import { renderReceiptText } from "@/server/invoices/receipt";
 describe("renderReceiptText", () => {
   const base = {
     number: "REC-0007",
-    businessName: "Open CRM",
+    businessName: "Sistema Omnicanal",
     items: [{ description: "Pago recibido por Stripe", quantity: 1, unitCents: 300000 }],
     currency: "MXN",
     totalCents: 300000,
@@ -14,7 +14,7 @@ describe("renderReceiptText", () => {
 
   it("arma el recibo con folio, concepto, total y estado pagado", () => {
     const text = renderReceiptText(base);
-    expect(text).toContain("*Recibo REC-0007* — Open CRM");
+    expect(text).toContain("*Recibo REC-0007* — Sistema Omnicanal");
     expect(text).toContain("Pago recibido por Stripe");
     expect(text).toContain("*Total pagado: $3,000.00*");
     expect(text).toContain("Forma de pago: Tarjeta (Stripe)");

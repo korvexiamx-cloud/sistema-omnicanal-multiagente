@@ -1,6 +1,6 @@
 # Una instancia por cliente
 
-Open CRM se puede desplegar de dos formas con el **mismo código y la misma imagen**:
+Sistema Omnicanal se puede desplegar de dos formas con el **mismo código y la misma imagen**:
 
 - **Instancia dedicada**: un negocio por instalación (su base de datos, su dominio, su servidor).
 - **Hub multi-negocio**: varias organizaciones en una sola instalación, administradas por el operador (`PLATFORM_MODE=on`, el valor por defecto).
@@ -9,7 +9,7 @@ El **operador** es quien instala y da soporte (una agencia, una empresa o tú mi
 
 ## Configuración del operador
 
-Todas las variables son opcionales; sin ellas la instancia se ve genérica («Open CRM»). Ver `.env.example`.
+Todas las variables son opcionales; sin ellas la instancia se ve genérica («Sistema Omnicanal»). Ver `.env.example`.
 
 | Variable | Para qué |
 |---|---|

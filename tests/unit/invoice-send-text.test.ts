@@ -26,7 +26,7 @@ const base: InvoiceDto = {
   paymentMethod: "Tarjeta",
   notes: "",
   issuer: {
-    businessName: "Open CRM",
+    businessName: "Sistema Omnicanal",
     legalName: "",
     taxId: "",
     address: "",
@@ -46,7 +46,7 @@ const base: InvoiceDto = {
 describe("renderInvoiceText", () => {
   it("arma un recibo pagado con IVA desglosado y total pagado", () => {
     const t = renderInvoiceText(base);
-    expect(t).toContain("*Recibo OCRM-0002* — Open CRM");
+    expect(t).toContain("*Recibo OCRM-0002* — Sistema Omnicanal");
     expect(t).toContain("Cliente: Mario Mendoza");
     expect(t).toContain("Agente de IA + CRM multicanal");
     expect(t).toContain("IVA (16%)");

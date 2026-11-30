@@ -112,7 +112,7 @@ async function open(conn: Conn) {
       jsonrpc: "2.0",
       id: 1,
       method: "initialize",
-      params: { protocolVersion: PROTOCOL_VERSION, capabilities: {}, clientInfo: { name: "open-crm", version: "1.0" } },
+      params: { protocolVersion: PROTOCOL_VERSION, capabilities: {}, clientInfo: { name: "sistema-omnicanal-multiagente", version: "1.0" } },
     },
     session
   );

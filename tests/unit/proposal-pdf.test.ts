@@ -3,7 +3,7 @@ import { buildProposalPdf, wrapText } from "@/server/proposal/proposal-pdf";
 import { DEFAULT_PROPOSAL, proposalTemplateSchema } from "@/lib/proposal";
 import { toCsv } from "@/lib/csv";
 
-const base = { issuerName: "Open CRM", clientName: "Alex", issuedAt: new Date("2026-10-02T12:00:00Z") };
+const base = { issuerName: "Sistema Omnicanal", clientName: "Alex", issuedAt: new Date("2026-10-02T12:00:00Z") };
 
 describe("buildProposalPdf", () => {
   it("genera un PDF válido con precio, IVA y secciones", () => {

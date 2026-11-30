@@ -43,7 +43,7 @@ const inv: InvoiceDto = {
   notes: "",
   paymentInfo: null,
   issuer: {
-    businessName: "Open CRM",
+    businessName: "Sistema Omnicanal",
     legalName: "",
     taxId: "",
     address: "",

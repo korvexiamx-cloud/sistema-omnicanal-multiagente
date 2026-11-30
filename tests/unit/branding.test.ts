@@ -112,9 +112,9 @@ describe("white-label: acento en tema oscuro", () => {
 });
 
 describe("white-label: normalización", () => {
-  it("nombre vacío o nulo → default 'Open CRM'; se recorta a 30", () => {
-    expect(normalizeBranding(null).name).toBe("Open CRM");
-    expect(normalizeBranding({ name: "   " }).name).toBe("Open CRM");
+  it("nombre vacío o nulo → default 'Sistema Omnicanal'; se recorta a 30", () => {
+    expect(normalizeBranding(null).name).toBe("Sistema Omnicanal");
+    expect(normalizeBranding({ name: "   " }).name).toBe("Sistema Omnicanal");
     expect(normalizeBranding({ name: "x".repeat(50) }).name).toHaveLength(30);
   });
 

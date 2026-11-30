@@ -31,9 +31,9 @@ export type Operator = {
 
 /** Los valores de siempre: una instancia sin variables de operador se ve y se comporta igual que antes. */
 export const OPERATOR_DEFAULTS: Readonly<Operator> = {
-  name: "Open CRM",
-  shortName: "Open CRM",
-  platformName: "Open CRM",
+  name: "Sistema Omnicanal",
+  shortName: "Sistema Omnicanal",
+  platformName: "Sistema Omnicanal",
   supportLabel: "SOPORTE",
   siteUrl: "https://example.com",
   panelUrl: "https://admin.example.com",
